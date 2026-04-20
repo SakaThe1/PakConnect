@@ -1,0 +1,3429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#059669">
+  <title>PakConnect|Hasnain360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --green: #059669;
+      --green-d: #047857;
+      --green-l: #d1fae5;
+      --green-xs: #f0fdf4;
+      --teal: #0d9488;
+      --gold: #d97706;
+      --red: #dc2626;
+      --blue: #2563eb;
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --surface2: rgba(255, 255, 255, 0.85);
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #d1fae5;
+      --border2: #a7f3d0;
+      --shadow: 0 4px 16px rgba(5, 150, 105, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 28px rgba(5, 150, 105, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.12);
+      --r: 14px;
+      --r-sm: 10px;
+      --r-lg: 22px;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --header-h: 68px;
+      --nav-h: 0px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #071a12;
+      --surface: #0d2418;
+      --surface2: rgba(13, 36, 24, 0.9);
+      --text: #ecfdf5;
+      --muted: #6ee7b7;
+      --border: #134e2a;
+      --border2: #166534;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.5);
+      --green-xs: #071a12;
+      --green-l: #134e2a;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background .25s, color .25s;
+      padding-bottom: var(--nav-h);
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse at 10% 60%, rgba(5, 150, 105, .06) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 10%, rgba(13, 148, 136, .04) 0%, transparent 50%);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-head);
+      line-height: 1.15;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    /* ─── KEYFRAMES ─── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(20px);
+        opacity: 0
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(5, 150, 105, .45)
+      }
+
+      60% {
+        box-shadow: 0 0 0 10px rgba(5, 150, 105, 0)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    /* ─── LAYOUT ─── */
+    #app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    main {
+      flex: 1;
+      padding: 28px 0;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeUp .35s ease;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      transition: background .2s, box-shadow .2s;
+    }
+
+    header.scrolled {
+      background: var(--surface2);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark svg {
+      width: 18px;
+      height: 18px;
+      fill: white;
+    }
+
+    #top-nav {
+      flex-shrink: 0;
+    }
+
+    /* ─── BOTTOM NAV (mobile) ─── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 400;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: none;
+      grid-template-columns: repeat(6, 1fr);
+      height: 60px;
+      padding: 0 4px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, .06);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: .58rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color .15s;
+      position: relative;
+      padding: 6px 2px;
+    }
+
+    .nav-item i {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-item.active {
+      color: var(--green);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 3px;
+      background: var(--green);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 22px;
+      border-radius: 99px;
+      border: none;
+      font-size: .9rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, background .15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(5, 150, 105, .35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--green);
+      color: var(--green);
+    }
+
+    .btn-outline:hover {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--green-xs);
+      color: var(--green);
+      border: 1.5px solid var(--border2);
+    }
+
+    .btn-ghost:hover {
+      background: var(--green-l);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 15px;
+      font-size: .8rem;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--green-xs);
+      border: 1.5px solid var(--border);
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .btn-icon:hover {
+      background: var(--green-l);
+    }
+
+    /* ─── FORM ─── */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: .85rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: .93rem;
+      font-family: var(--font-body);
+      transition: border-color .15s, box-shadow .15s;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, .1);
+    }
+
+    select.form-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    textarea.form-input {
+      resize: vertical;
+    }
+
+    /* ─── CARDS / GLASS ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 22px;
+      transition: box-shadow .2s, border-color .2s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border2);
+    }
+
+    .glass {
+      background: var(--surface2);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+    }
+
+    /* ─── BADGES ─── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .badge-green {
+      background: var(--green-l);
+      color: #065f46;
+    }
+
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-gold {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .badge-red {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-teal {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .badge-pk {
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #fff;
+    }
+
+    /* ─── AVATAR ─── */
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #fff;
+      font-weight: 700;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── TABS ─── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 18px;
+      background: var(--green-xs);
+      padding: 4px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      font-weight: 600;
+      font-size: .82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      min-width: max-content;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--green);
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    /* ─── TOAST ─── */
+    #toast-container {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 20px);
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      width: calc(100% - 40px);
+    }
+
+    .toast {
+      padding: 12px 18px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      font-size: .88rem;
+      animation: slideIn .25s ease;
+      transition: opacity .25s, transform .25s;
+    }
+
+    .toast.error {
+      background: #ef4444;
+    }
+
+    .toast.info {
+      background: #3b82f6;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: clamp(56px, 8vw, 100px) clamp(20px, 4vw, 60px);
+      border-radius: 28px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(160deg, rgba(2, 44, 26, .95) 0%, rgba(5, 90, 50, .9) 55%, rgba(13, 40, 60, .95) 100%),
+        url('https://images.unsplash.com/photo-1547470703-5b7a5e9bce5a?w=1400&q=80') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, .25);
+      box-shadow: 0 32px 64px rgba(5, 90, 50, .3);
+      width: 100%;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(5, 150, 105, .18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .4px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3.8rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #fff 40%, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(.9rem, 2vw, 1.18rem);
+      color: rgba(255, 255, 255, .85);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 52px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-head);
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .hero-stat-lbl {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .7);
+      margin-top: 2px;
+    }
+
+    /* ─── CITY GRID ─── */
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .city-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+
+    .city-card:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .city-abbr {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      margin: 0 auto 10px;
+      background: var(--green-l);
+      color: var(--green);
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .city-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .city-count {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ─── FEATURES ─── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 26px;
+      transition: all .25s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--green);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--green-l);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--green);
+    }
+
+    .feat-icon i {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-card h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: .87rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── STEPS ─── */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px;
+    }
+
+    .step {
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: var(--green);
+      color: #fff;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, .35);
+    }
+
+    .step h4 {
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: .87rem;
+      color: var(--muted);
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .sec-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: .97rem;
+    }
+
+    /* ─── FEED LAYOUT ─── */
+    .feed-wrap {
+      display: grid;
+      grid-template-columns: 248px 1fr 268px;
+      gap: 22px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 16px);
+      max-height: calc(100vh - var(--header-h) - 32px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sidebar-card {
+      margin-bottom: 14px;
+    }
+
+    /* ─── POST CARD ─── */
+    .post-card {
+      margin-bottom: 16px;
+    }
+
+    .post-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .post-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-meta .author {
+      font-weight: 700;
+      font-size: .93rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .post-meta .location {
+      font-size: .76rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .post-body {
+      font-size: .95rem;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+
+    .post-hashtag {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .post-img {
+      width: 100%;
+      border-radius: 12px;
+      margin: 14px 0;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .post-response {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(5, 150, 105, .05);
+      border-left: 3px solid var(--green);
+    }
+
+    .post-response .ngo-name {
+      font-weight: 700;
+      font-size: .85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .post-response p {
+      font-size: .88rem;
+      color: var(--text);
+    }
+
+    .post-response .resp-date {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .fact-check {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--green-xs);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .fact-title {
+      font-size: .75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+    }
+
+    .fact-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .fact-bar-wrap {
+      flex: 1;
+      min-width: 60px;
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .fact-bar {
+      height: 100%;
+      background: var(--green);
+      border-radius: 3px;
+      transition: width .4s;
+    }
+
+    .fact-pct {
+      font-size: .72rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 2px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .act-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      transition: all .15s;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      white-space: nowrap;
+    }
+
+    .act-btn:hover {
+      color: var(--green);
+      background: var(--green-xs);
+    }
+
+    .emergency-bar {
+      width: 3px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--red);
+      border-radius: 14px 0 0 14px;
+    }
+
+    /* ─── CREATE POST ─── */
+    .create-post-card {
+      margin-bottom: 16px;
+    }
+
+    .create-post-inner {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .create-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .create-toolbar .btn-publish {
+      border-radius: 9px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--green);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 7px;
+      transition: background .15s;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+    }
+
+    .tool-btn:hover {
+      background: var(--green-xs);
+    }
+
+    /* ─── CITY STRIP ─── */
+    .city-strip-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .city-strip-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40px;
+      height: calc(100% - 10px);
+      background: linear-gradient(to right, transparent, var(--bg));
+      pointer-events: none;
+    }
+
+    .city-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .city-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .city-chip {
+      padding: 6px 15px;
+      border-radius: 99px;
+      font-size: .8rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all .15s;
+      color: var(--muted);
+    }
+
+    .city-chip.active,
+    .city-chip:hover {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* ─── STATS ─── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .stat-lbl {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── SKILL SWAP ─── */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 20px;
+    }
+
+    .skill-swap-box {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+      padding: 12px;
+      background: var(--green-xs);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .swap-side .lbl {
+      font-size: .67rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      letter-spacing: .5px;
+    }
+
+    .swap-side .val {
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--green);
+    }
+
+    .swap-side.right {
+      text-align: right;
+    }
+
+    .swap-side.right .val {
+      color: var(--teal);
+    }
+
+    .swap-arrow {
+      color: var(--muted);
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    /* ─── AI CHAT ─── */
+    #ai-bubble {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 22px);
+      right: 22px;
+      z-index: 500;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, .4);
+      animation: pulse 2.5s infinite;
+    }
+
+    #ai-bubble i {
+      width: 24px;
+      height: 24px;
+    }
+
+    #ai-panel {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 88px);
+      right: 22px;
+      z-index: 500;
+      width: calc(min(360px, 100vw - 44px));
+      height: clamp(360px, 55vh, 520px);
+      display: none;
+      flex-direction: column;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    #ai-panel.open {
+      display: flex;
+      animation: fadeUp .25s ease;
+    }
+
+    .ai-header {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--green), var(--green-d));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .ai-bot-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ai-bot-icon i {
+      width: 18px;
+      height: 18px;
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+      min-height: 0;
+    }
+
+    .ai-msg {
+      max-width: 84%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: .86rem;
+      line-height: 1.5;
+    }
+
+    .ai-msg.bot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .ai-msg.user {
+      background: var(--green);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .typing span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--muted);
+      border-radius: 50%;
+      margin: 0 2px;
+      animation: bounce 1s infinite;
+    }
+
+    .typing span:nth-child(2) {
+      animation-delay: .18s;
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: .36s;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ─── CHAT MODAL ─── */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-inner {
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 460px;
+      height: min(560px, 90vh);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      background: linear-gradient(135deg, var(--green), var(--green-d));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg);
+      min-height: 0;
+    }
+
+    .chat-bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-size: .86rem;
+      line-height: 1.5;
+    }
+
+    .chat-bubble.from {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-bubble.to {
+      background: var(--green);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-time {
+      font-size: .65rem;
+      opacity: .6;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .modal-footer {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    /* ─── PROFILE ─── */
+    .profile-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .profile-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    /* ─── NGO DASHBOARD ─── */
+    .ngo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    /* ─── UNIONS GRID ─── */
+    .unions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    /* ─── TRUST SCORE ─── */
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .trust-high {
+      background: rgba(5, 150, 105, .1);
+      color: #059669;
+    }
+
+    .trust-mid {
+      background: rgba(217, 119, 6, .1);
+      color: #d97706;
+    }
+
+    .trust-low {
+      background: rgba(220, 38, 38, .1);
+      color: #dc2626;
+    }
+
+    /* ─── OTP INPUTS ─── */
+    .otp-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 24px 0;
+    }
+
+    .otp-input {
+      width: 50px;
+      height: 54px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .otp-input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, .1);
+    }
+
+    /* ─── SOCIAL LINKS ─── */
+    .social-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform .2s;
+      z-index: 2;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      border-color: transparent;
+      color: #fff !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .social-btn:hover svg {
+      transform: scale(1.1);
+    }
+
+    .social-btn.fb { color: #1877F2; }
+    .social-btn.ig { color: #E4405F; }
+    .social-btn.li { color: #0A66C2; }
+    .social-btn.web { color: var(--green); }
+
+    .social-btn.fb:hover { background: #1877F2; }
+    .social-btn.ig:hover { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+    .social-btn.li:hover { background: #0A66C2; }
+    .social-btn.web:hover { background: var(--green); }
+
+    /* ─── UTILITY ─── */
+    .text-muted {
+      color: var(--muted);
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-sm {
+      margin-top: 8px;
+    }
+
+    .mt-md {
+      margin-top: 18px;
+    }
+
+    .mt-lg {
+      margin-top: 32px;
+    }
+
+    .mt-xl {
+      margin-top: 56px;
+    }
+
+    .mb-sm {
+      margin-bottom: 8px;
+    }
+
+    .mb-md {
+      margin-bottom: 18px;
+    }
+
+    .gap-sm {
+      gap: 8px;
+    }
+
+    .gap-md {
+      gap: 16px;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .flex-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    /* ═══════════════════════════════════════════════
+   RESPONSIVE OVERRIDES — DESKTOP (≥1200px)
+═══════════════════════════════════════════════ */
+    @media (min-width: 1200px) {
+      .container {
+        padding: 0 32px;
+      }
+
+      .hero {
+        padding: 110px 72px;
+      }
+
+      main {
+        padding: 32px 0;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+   RESPONSIVE — TABLET (≤1100px)
+═══════════════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .feed-wrap {
+        grid-template-columns: 220px 1fr;
+      }
+
+      .sidebar.right-sidebar {
+        display: none;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤768px)
+═══════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      :root {
+        --nav-h: 60px;
+      }
+
+      /* Global */
+      .container {
+        padding: 0 14px;
+      }
+
+      main {
+        padding: 14px 0;
+      }
+
+      header {
+        background: var(--surface2);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+      }
+
+      .bottom-nav {
+        display: grid;
+      }
+
+      /* Landing / Hero */
+      .hero {
+        padding: 48px 20px 40px;
+        border-radius: 18px;
+      }
+
+      .hero-btns {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-btns .btn {
+        width: 100%;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 32px;
+      }
+
+      .hero-stat {
+        padding: 12px 8px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .city-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .steps-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      /* Feed */
+      .feed-wrap {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .sidebar.left-sidebar,
+      .sidebar.right-sidebar {
+        display: none;
+      }
+
+      /* Post cards */
+      .post-actions {
+        gap: 0;
+      }
+
+      .act-btn {
+        padding: 6px 7px;
+        font-size: .76rem;
+      }
+
+      .fact-btns {
+        gap: 6px;
+      }
+
+      /* Create post */
+      .create-post-inner {
+        gap: 9px;
+      }
+
+      .create-post-inner .avatar {
+        width: 34px;
+        height: 34px;
+        font-size: .82rem;
+      }
+
+      /* Tabs */
+      .tab {
+        font-size: .76rem;
+        padding: 7px 10px;
+      }
+
+      /* Stats */
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      /* Toast & AI */
+      #toast-container {
+        bottom: calc(var(--nav-h) + 12px);
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+      }
+
+      #ai-bubble {
+        bottom: calc(var(--nav-h) + 16px);
+        right: 16px;
+        left: auto;
+        width: 48px;
+        height: 48px;
+      }
+
+      #ai-panel {
+        bottom: calc(var(--nav-h) + 76px);
+        right: 12px;
+        left: auto;
+        width: calc(100vw - 24px);
+        max-width: 380px;
+      }
+
+      /* Create post mobile */
+      .create-toolbar {
+        flex-direction: row;
+      }
+
+      .create-toolbar .btn-publish {
+        flex-shrink: 0;
+      }
+
+      /* Misc hide */
+      .nav-desktop {
+        display: none;
+      }
+
+      /* NGO */
+      .ngo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .unions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Skill */
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Skill Swap page header */
+      #view-skillswap > div:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #view-skillswap > div:first-child .btn {
+        width: 100%;
+      }
+
+      /* Skill form 2-col → 1-col on mobile */
+      #skill-form > div[style*="grid-template-columns:1fr 1fr"],
+      #skill-form > div[style*="grid-template-columns: 1fr 1fr"],
+      .skill-form-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Skill swap box: stack on very small screens */
+      .skill-swap-box {
+        grid-template-columns: 1fr !important;
+        padding: 16px 12px;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .swap-side.right {
+        text-align: center;
+      }
+
+      .swap-arrow {
+        transform: rotate(90deg);
+        margin: 4px 0;
+        font-size: 1.4rem;
+        opacity: 0.5;
+      }
+
+      /* OTP */
+      .otp-input {
+        width: 44px;
+        height: 48px;
+        font-size: 1.3rem;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (≤420px)
+═══════════════════════════════════════════════ */
+    @media (max-width: 420px) {
+      .hero h1 {
+        font-size: 1.55rem;
+      }
+
+      .otp-row {
+        gap: 6px;
+      }
+
+      .otp-input {
+        width: 40px;
+        height: 44px;
+        font-size: 1.2rem;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+      }
+
+      .logo-mark {
+        width: 28px;
+        height: 28px;
+      }
+
+      /* Register form: stack to single column on very small screens */
+      #view-register .form-grid-2 {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* AI panel: full width, no overflow */
+      #ai-panel {
+        right: 8px;
+        left: 8px;
+        width: auto;
+        max-width: none;
+      }
+    }
+
+    /* ─── TRUST / SECURITY AUDIT MODAL ─── */
+    #security-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #security-modal.open {
+      display: flex;
+      animation: fadeUp .25s ease;
+    }
+
+    .sec-modal-inner {
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .sec-modal-header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .trust-meter {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .trust-meter-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width .6s ease;
+    }
+
+    /* Emergency bar — always visible */
+    .emergency-bar {
+      width: 4px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--red);
+      border-radius: 14px 0 0 14px;
+    }
+
+    .post-card.post-emergency {
+      border-color: #fca5a5 !important;
+    }
+
+    /* Skeleton shimmer for posts loading */
+    @keyframes shimmer {
+      0% {
+        background-position: -800px 0
+      }
+
+      100% {
+        background-position: 800px 0
+      }
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--green-l) 25%, var(--border2) 50%, var(--green-l) 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- HEADER -->
+    <header id="hdr">
+      <div class="container nav-wrap">
+        <div class="logo" style="cursor:pointer" onclick="router.go('landing')">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+            </svg>
+          </div>
+          PakConnect
+        </div>
+        <nav id="top-nav" class="nav-desktop"></nav>
+      </div>
+    </header>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <div class="nav-item" id="bnav-landing" onclick="router.go('landing')"><i data-lucide="home"></i><span>Home</span>
+      </div>
+      <div class="nav-item" id="bnav-feed" onclick="router.go('feed')"><i data-lucide="layout"></i><span>Feed</span>
+      </div>
+      <div class="nav-item" id="bnav-search" onclick="router.go('search')"><i
+          data-lucide="search"></i><span>Search</span></div>
+      <div class="nav-item" id="bnav-alerts" onclick="router.go('feed');setTimeout(()=>feed.tab('notifications'),80)"><i
+          data-lucide="bell"></i><span>Alerts</span></div>
+      <div class="nav-item" id="bnav-skillswap" onclick="router.go('skillswap')"><i
+          data-lucide="zap"></i><span>Swap</span></div>
+      <div class="nav-item" id="bnav-profile" onclick="router.go('profile')"><i
+          data-lucide="user"></i><span>Profile</span></div>
+    </nav>
+
+    <main class="container">
+
+      <!-- ══ LANDING ══ -->
+      <section id="view-landing" class="view">
+        <div class="hero">
+          <div class="hero-label"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> Pakistan's Verified
+            Community Platform</div>
+          <h1>Connect. Report.<br>Build a Better Pakistan.</h1>
+          <p>Join 50,000+ Pakistanis reporting local issues, engaging NGOs, and driving real civic change — in Urdu or
+            English.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" style="font-size:.97rem;padding:13px 30px;"
+              onclick="router.go('register')"><i data-lucide="user-plus" style="width:17px;height:17px;"></i> Join the
+              Movement</button>
+            <button class="btn"
+              style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4);font-size:.97rem;padding:13px 30px;border-radius:99px;"
+              onclick="router.go('login')">Member Login</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-target="50">0</div>
+              <div class="hero-stat-lbl">K+ Members</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-target="2500">0</div>
+              <div class="hero-stat-lbl">Issues Resolved</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-target="150">0</div>
+              <div class="hero-stat-lbl">Unions Active</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val" data-target="40">0</div>
+              <div class="hero-stat-lbl">NGO Partners</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-xl">
+          <div class="sec-head">
+            <h2>City Community Hubs</h2>
+            <p>Find your city, join your people, report your issues.</p>
+          </div>
+          <div class="city-grid" id="city-hubs-grid"></div>
+        </div>
+
+        <div class="mt-xl">
+          <div class="sec-head">
+            <h2>Why PakConnect Stands Apart</h2>
+            <p>Built for Pakistan — not copied from Silicon Valley.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feat-icon"><i data-lucide="bot"></i></div>
+              <h4>AI in Urdu &amp; English</h4>
+              <p>Ask questions, report issues, get guidance in your language.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon"><i data-lucide="map-pin"></i></div>
+              <h4>City Community Rooms</h4>
+              <p>Karachi, Lahore, Islamabad, Peshawar — hyper-local feeds only your city sees.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon" style="background:#fee2e2;color:#dc2626;"><i data-lucide="alert-triangle"></i>
+              </div>
+              <h4>Emergency Pin Board</h4>
+              <p>Instant distress signals to your entire community — flood alerts, medical emergencies and more.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon" style="background:#ede9fe;color:#7c3aed;"><i data-lucide="zap"></i></div>
+              <h4>Skill Swap Board</h4>
+              <p>Teach coding, learn design. Connect youth with real skills across Pakistan.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon" style="background:#dbeafe;color:#2563eb;"><i data-lucide="check-square"></i></div>
+              <h4>Community Fact-Check</h4>
+              <p>Vote on post authenticity. Fight misinformation with community consensus.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-icon" style="background:#fef3c7;color:#d97706;"><i data-lucide="smartphone"></i></div>
+              <h4>Works Offline — PWA</h4>
+              <p>Install PakConnect like an app. Works on 2G/3G. Pakistan's internet won't stop us.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-xl">
+          <div class="sec-head">
+            <h2>How It Works</h2>
+            <p>From report to resolution in three steps.</p>
+          </div>
+          <div class="glass" style="padding:32px 20px;">
+            <div class="steps-row">
+              <div class="step">
+                <div class="step-num">1</div>
+                <h4>Citizens Report</h4>
+                <p>Post real issues with photos, location, and hashtags from your phone.</p>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <h4>Community Verifies</h4>
+                <p>Three local members confirm — building consensus against fake reports.</p>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <h4>NGOs Act</h4>
+                <p>Verified issues escalated to 40+ partner NGOs for immediate response.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass mt-xl"
+          style="padding:40px 24px;text-align:center;background:var(--green-xs);border-color:var(--border2);">
+          <h3 style="font-size:clamp(1.2rem,3vw,1.65rem);margin-bottom:8px;">Join 50,000+ Pakistanis driving change</h3>
+          <p class="text-muted">Free. Open. For every Pakistani.</p>
+          <button class="btn btn-primary mt-md" style="font-size:.97rem;padding:13px 32px;"
+            onclick="router.go('register')">Get Started — It's Free</button>
+          <div
+            style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border2);display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:.75rem;color:var(--muted);">A product by</span>
+              <span
+                style="font-family:var(--font-head);font-weight:800;font-size:.85rem;color:var(--green);letter-spacing:-.3px;">Hasnain360</span>
+              <span style="color:var(--border2);">·</span>
+              <span style="font-size:.75rem;color:var(--muted);">Muhammad Hasnain &amp; Muhammad Sameer Khan</span>
+            </div>
+            <div class="social-row">
+              <a href="https://www.facebook.com/share/1GjQVqR41q/?mibextid=wwXIfr" target="_blank" class="social-btn fb" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+              <a href="https://www.instagram.com/its.hasnu?igsh=djRmcGZ0eGg3aGEx&utm_source=qr" target="_blank" class="social-btn ig" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.584-.071 4.85c-.055 1.17-.249 1.805-.415 2.227-.217.562-.477.96-.896 1.382-.42.419-.819.679-1.381.896-.422.164-1.056.36-2.227.413-1.266.057-1.646.07-4.85.07s-3.584-.015-4.85-.071c-1.17-.055-1.805-.249-2.227-.415-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.057-1.266-.07-1.646-.07-4.85s.015-3.584.071-4.85c.055-1.17.249-1.805.415-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.265-.057 1.645-.07 4.85-.07zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-9.145a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/></svg></a>
+              <a href="https://www.linkedin.com/in/hasnukhan?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="social-btn li" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 11.021-4.125 2.063 2.063 0 01-.021 4.125zM6.115 20.452H3.554V9h2.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+              <a href="https://www.hasnain360.com" target="_blank" class="social-btn web" title="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ LOGIN ══ -->
+      <section id="view-login" class="view">
+        <div class="glass" style="max-width:420px;margin:40px auto;padding:clamp(24px,5vw,40px);">
+          <h2 style="text-align:center;margin-bottom:6px;">Welcome Back</h2>
+          <p class="text-muted text-center mb-md" style="font-size:.9rem;">Login to your PakConnect account</p>
+          <form id="login-form">
+            <div class="form-group"><label class="form-label">Email / Phone (+92)</label><input type="text"
+                class="form-input" placeholder="Enter your credentials" required></div>
+            <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input"
+                placeholder="••••••••" required></div>
+            <button type="submit" class="btn btn-primary w-full" style="padding:13px;">Sign In</button>
+          </form>
+          <p class="text-center mt-md text-muted" style="font-size:.88rem;">No account? <a
+              onclick="router.go('register')" style="color:var(--green);font-weight:700;cursor:pointer;">Register
+              here</a></p>
+        </div>
+      </section>
+
+      <!-- ══ REGISTER ══ -->
+      <section id="view-register" class="view">
+        <div class="glass" style="max-width:560px;margin:40px auto;padding:clamp(24px,5vw,40px);">
+          <h2 style="text-align:center;margin-bottom:6px;">Join PakConnect</h2>
+          <p class="text-muted text-center mb-md" style="font-size:.9rem;">Pakistan's community starts with you</p>
+          <form id="register-form">
+            <div class="form-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group"><label class="form-label">Full Name</label><input type="text" id="reg-name"
+                  class="form-input" placeholder="As per NIC" required></div>
+              <div class="form-group"><label class="form-label">Account Type</label>
+                <select id="reg-type" class="form-input">
+                  <option value="citizen">Citizen</option>
+                  <option value="ngo">NGO / Organization</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Pakistani Phone (+92)</label><input type="tel"
+                id="reg-contact" class="form-input" placeholder="+92 300 1234567" required></div>
+            <div class="form-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group"><label class="form-label">Province</label><select id="reg-province"
+                  class="form-input" onchange="geo.change(this.value)">
+                  <option value="">Select Province</option>
+                </select></div>
+              <div class="form-group"><label class="form-label">District / City</label><select id="reg-district"
+                  class="form-input">
+                  <option value="">Select District</option>
+                </select></div>
+            </div>
+            <div class="form-group"><label class="form-label">Password</label><input type="password" id="reg-pass"
+                class="form-input" placeholder="Create a strong password" required></div>
+            <div
+              style="background:var(--green-xs);border:1px solid var(--border2);border-radius:10px;padding:11px 14px;margin-bottom:16px;font-size:.84rem;display:flex;gap:9px;align-items:flex-start;">
+              <i data-lucide="shield-check"
+                style="width:16px;height:16px;color:var(--green);flex-shrink:0;margin-top:2px;"></i>
+              <span>A Pakistani +92 number earns you a <strong>Verified badge</strong> — trusted by the entire
+                community.</span>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" style="padding:13px;">Create Account</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ══ FEED ══ -->
+      <section id="view-feed" class="view">
+        <div class="feed-wrap">
+
+          <!-- Left sidebar -->
+          <aside class="sidebar left-sidebar">
+            <div class="card sidebar-card" style="padding:16px;">
+              <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px;">
+                <div class="avatar" id="user-avatar-sm" style="width:38px;height:38px;font-size:.9rem;">?</div>
+                <div style="min-width:0;">
+                  <div id="user-name-sm"
+                    style="font-weight:700;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                    Loading…</div>
+                  <div id="user-city-sm" class="text-muted" style="font-size:.72rem;"></div>
+                  <span id="user-pk-badge" class="badge badge-pk"
+                    style="display:none;font-size:.62rem;margin-top:3px;">PK Verified</span>
+                </div>
+              </div>
+              <hr class="divider">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <button id="nav-global" class="btn btn-ghost btn-sm"
+                  style="justify-content:flex-start;border-radius:9px;" onclick="feed.tab('global')"><i
+                    data-lucide="home" style="width:15px;height:15px;"></i> Global Feed</button>
+                <button id="nav-union" class="btn btn-sm"
+                  style="justify-content:flex-start;border-radius:9px;background:none;border:none;color:var(--muted);"
+                  onclick="feed.tab('union')"><i data-lucide="users" style="width:15px;height:15px;"></i> My
+                  City</button>
+                <button id="nav-emergency" class="btn btn-sm"
+                  style="justify-content:flex-start;border-radius:9px;background:none;border:none;color:#dc2626;"
+                  onclick="feed.tab('emergency')"><i data-lucide="alert-triangle" style="width:15px;height:15px;"></i>
+                  Emergency Board</button>
+                <button class="btn btn-sm"
+                  style="justify-content:flex-start;border-radius:9px;background:none;border:none;color:#7c3aed;"
+                  onclick="router.go('skillswap')"><i data-lucide="zap" style="width:15px;height:15px;"></i> Skill
+                  Swap</button>
+                <button id="nav-notifications" class="btn btn-sm"
+                  style="justify-content:flex-start;border-radius:9px;background:none;border:none;color:var(--muted);position:relative;"
+                  onclick="feed.tab('notifications')">
+                  <i data-lucide="bell" style="width:15px;height:15px;"></i> Notifications
+                  <span id="notif-dot"
+                    style="margin-left:auto;background:#ef4444;color:#fff;border-radius:99px;font-size:.62rem;padding:1px 6px;">3</span>
+                </button>
+              </div>
+            </div>
+            <div class="card sidebar-card" style="padding:16px;">
+              <h5 style="font-size:.85rem;margin-bottom:12px;">Top Verifiers</h5>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:9px;">
+                  <div class="avatar" style="width:28px;height:28px;font-size:.7rem;">UG</div><span
+                    style="font-size:.82rem;flex:1;">Usman Ghani</span><span class="badge badge-green"
+                    style="font-size:.62rem;">42</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:9px;">
+                  <div class="avatar" style="width:28px;height:28px;font-size:.7rem;">SB</div><span
+                    style="font-size:.82rem;flex:1;">Saira Banu</span><span class="badge badge-green"
+                    style="font-size:.62rem;">38</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:9px;">
+                  <div class="avatar" style="width:28px;height:28px;font-size:.7rem;">HK</div><span
+                    style="font-size:.82rem;flex:1;">Hassan Khan</span><span class="badge badge-green"
+                    style="font-size:.62rem;">31</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main feed column -->
+          <div style="min-width:0;">
+            <!-- city strip -->
+            <div class="city-strip-wrap">
+              <div class="city-strip" id="city-strip"></div>
+            </div>
+
+            <!-- Create post -->
+            <div class="glass create-post-card" style="padding:16px;">
+              <div class="create-post-inner">
+                <div class="avatar" id="post-avatar" style="width:36px;height:36px;font-size:.88rem;margin-top:2px;">?
+                </div>
+                <div style="flex:1;min-width:0;">
+                  <textarea id="post-input" class="form-input"
+                    style="height:80px;resize:none;border:none;background:transparent;padding:4px 0;font-size:.93rem;"
+                    placeholder="What's happening in your area? Urdu or English…"
+                    onfocus="if(!this.getAttribute('data-start-time'))this.setAttribute('data-start-time',Date.now())"></textarea>
+                  <div id="img-preview-box" style="display:none;margin-top:10px;position:relative;">
+                    <img id="img-preview" style="max-height:170px;border-radius:11px;border:1px solid var(--border);">
+                    <button onclick="feed.clearImg()"
+                      style="position:absolute;top:7px;right:7px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center; line-height:1;">&times;</button>
+                  </div>
+                  <div id="post-extras" style="display:none;margin-top:10px;flex-direction:column;gap:8px;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <input type="text" id="loc-input" class="form-input"
+                        style="flex:1;min-width:120px;font-size:.82rem;" placeholder="📍 Location / Landmark">
+                      <input type="text" id="tag-input" class="form-input"
+                        style="flex:1;min-width:100px;font-size:.82rem;" placeholder="#Hashtag">
+                    </div>
+                    <label
+                      style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:.83rem;font-weight:600;color:#dc2626;">
+                      <input type="checkbox" id="is-emergency" style="width:15px;height:15px;accent-color:#dc2626;">
+                      Mark as Emergency
+                    </label>
+                  </div>
+                  <hr class="divider" style="margin:10px 0;">
+                  <div class="create-toolbar">
+                    <div class="toolbar-left">
+                      <button class="tool-btn" onclick="document.getElementById('img-file').click()"><i
+                          data-lucide="image" style="width:16px;height:16px;"></i> Photo</button>
+                      <button class="tool-btn" onclick="feed.toggleExtras()"><i data-lucide="plus-circle"
+                          style="width:16px;height:16px;"></i> Details</button>
+                      <input type="file" id="img-file" style="display:none;" accept="image/*"
+                        onchange="feed.onImg(event)">
+                    </div>
+                    <button class="btn btn-primary btn-sm btn-publish" onclick="feed.post()">Publish Report</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabs" style="margin-top:4px;">
+              <div class="tab active" id="tab-global" onclick="feed.tab('global')">🌍 Global</div>
+              <div class="tab" id="tab-union" onclick="feed.tab('union')">🏙️ My City</div>
+              <div class="tab" id="tab-trending" onclick="feed.tab('trending')">📈 Trending</div>
+              <div class="tab" id="tab-emergency" style="color:#dc2626;" onclick="feed.tab('emergency')">🚨 Emergency
+              </div>
+            </div>
+            <div id="posts-list"></div>
+          </div>
+
+          <!-- Right sidebar -->
+          <aside class="sidebar right-sidebar">
+            <div class="card sidebar-card" style="padding:16px;">
+              <h5 style="font-size:.85rem;margin-bottom:12px;">Trending</h5>
+              <div id="trending-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+            <div class="card sidebar-card" style="padding:16px;">
+              <h5 style="font-size:.85rem;margin-bottom:12px;">Partner NGOs</h5>
+              <div id="ngo-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+            <div class="card" style="padding:16px;border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.03);">
+              <h5 style="font-size:.85rem;margin-bottom:8px;color:#dc2626;">Emergency Alert</h5>
+              <p class="text-muted" style="font-size:.78rem;margin-bottom:12px;">Post a distress signal visible to your
+                entire community immediately.</p>
+              <button class="btn btn-danger btn-sm w-full" style="border-radius:9px;"
+                onclick="feed.postEmergency()">Send Emergency Alert</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ══ SKILL SWAP ══ -->
+      <section id="view-skillswap" class="view">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="font-size:clamp(1.3rem,4vw,1.75rem);">Skill Swap Board</h2>
+            <p class="text-muted" style="margin-top:4px;font-size:clamp(.84rem,2.5vw,.97rem);">Teach what you know. Learn what you need.</p>
+          </div>
+          <button class="btn btn-primary" style="flex-shrink:0;" onclick="skillswap.toggleForm()">
+            <i data-lucide="plus" style="width:16px;height:16px;"></i> Post a Skill
+          </button>
+        </div>
+
+        <div id="skill-form" class="glass mb-md" style="padding:clamp(14px,4vw,22px);display:none;">
+          <h4 style="margin-bottom:16px;">New Skill Exchange</h4>
+          <div class="skill-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label">I Can Teach</label>
+              <input type="text" id="skill-teach" class="form-input" placeholder="e.g. Python, Urdu Writing…">
+            </div>
+            <div class="form-group">
+              <label class="form-label">I Want to Learn</label>
+              <input type="text" id="skill-learn" class="form-input" placeholder="e.g. Graphic Design, English…">
+            </div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="skillswap.submit()">Post Swap</button>
+            <button class="btn btn-outline btn-sm" onclick="skillswap.toggleForm()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="skill-grid" id="skill-list"></div>
+      </section>
+
+      <!-- ══ SEARCH ══ -->
+      <section id="view-search" class="view">
+        <div class="card" style="padding:24px;margin-bottom:20px;">
+          <h2 style="margin-bottom:16px;">Search PakConnect</h2>
+          <div style="display:flex;gap:9px;">
+            <input type="text" id="search-input" class="form-input" style="flex:1;"
+              placeholder="Search city, hashtag, issue…" onkeyup="search.run()">
+            <button class="btn btn-primary" style="border-radius:10px;padding:11px 14px;" onclick="search.run()"><i
+                data-lucide="search" style="width:17px;height:17px;"></i></button>
+          </div>
+          <div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;" id="quick-tags"></div>
+        </div>
+        <div id="search-results"></div>
+      </section>
+
+      <!-- ══ PROFILE ══ -->
+      <section id="view-profile" class="view">
+        <div class="card profile-wrap" style="padding:clamp(22px,5vw,36px);text-align:center;">
+          <div style="position:relative;display:inline-block;">
+            <div class="profile-avatar" id="profile-avatar">?</div>
+            <span id="profile-pk-badge" class="badge badge-pk"
+              style="position:absolute;bottom:10px;right:-14px;display:none;font-size:.65rem;">PK Verified</span>
+          </div>
+          <h2 id="profile-name" class="mt-sm">Full Name</h2>
+          <p class="text-muted" id="profile-location" style="font-size:.9rem;">District, Province</p>
+          <span class="badge badge-green mt-sm" id="profile-type-badge">Citizen</span>
+          <div class="stats-row mt-lg">
+            <div class="glass stat-card">
+              <div class="stat-val" id="profile-posts-count">0</div>
+              <div class="stat-lbl">Issues Reported</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-val" id="profile-unions">0</div>
+              <div class="stat-lbl">Unions Joined</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-val" id="profile-impact">0</div>
+              <div class="stat-lbl">Impact Score</div>
+            </div>
+          </div>
+          <div style="text-align:left;margin-top:30px;">
+            <h4 style="margin-bottom:14px;">My Reports</h4>
+            <div id="profile-posts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ NGO DASHBOARD ══ -->
+      <section id="view-ngo-dashboard" class="view">
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:14px;">
+          <div>
+            <h2 style="font-size:clamp(1.3rem,3vw,1.7rem);">NGO Command Centre</h2>
+            <p class="text-muted">National Verification &amp; Response Hub</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-sm"
+              style="background:rgba(220,38,38,.09);color:#dc2626;border:1px solid rgba(220,38,38,.2);"
+              onclick="state.resetAll()"><i data-lucide="refresh-cw" style="width:13px;height:13px;"></i> Reset
+              Demo</button>
+            <span class="badge badge-pk">Verified NGO</span>
+          </div>
+        </div>
+        <div class="tabs" style="margin-bottom:24px;">
+          <div class="tab active" id="ngo-tab-monitor" onclick="ngo.tab('monitor')">Issue Monitor</div>
+          <div class="tab" id="ngo-tab-directory" onclick="ngo.tab('directory')">Union Directory</div>
+          <div class="tab" id="ngo-tab-history" onclick="ngo.tab('history')">📋 History</div>
+        </div>
+        <div id="ngo-history" style="display:none;"></div>
+        <div id="ngo-monitor">
+          <div class="stats-row">
+            <div class="glass stat-card">
+              <div class="stat-val" id="ngo-stat-areas">12</div>
+              <div class="stat-lbl">Areas Verified</div>
+            </div>
+            <div class="glass stat-card" style="border-left:3px solid #dc2626;">
+              <div class="stat-val" id="ngo-stat-pending" style="color:#dc2626;">8</div>
+              <div class="stat-lbl">Unverified Reports</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-val" id="ngo-stat-resolved">45</div>
+              <div class="stat-lbl">Resolved Issues</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-val">98%</div>
+              <div class="stat-lbl">Response Rate</div>
+            </div>
+          </div>
+          <div class="ngo-grid">
+            <div class="card" style="padding:20px;">
+              <h4 style="margin-bottom:16px;">Priority Verification Feed</h4>
+              <div id="ngo-issues" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+            <div class="card" style="padding:20px;">
+              <h4 style="margin-bottom:14px;">Recent Correspondences</h4>
+              <div id="ngo-chats"></div>
+            </div>
+          </div>
+        </div>
+        <div id="ngo-directory" style="display:none;">
+          <div class="card" style="padding:16px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;">
+            <input type="text" id="union-search" class="form-input" style="flex:1;min-width:180px;"
+              placeholder="Search district or union…" onkeyup="ngo.renderDir()">
+            <select id="prov-filter" class="form-input" style="flex:1;min-width:150px;max-width:200px;"
+              onchange="ngo.renderDir()">
+              <option value="">All Provinces</option>
+              <option>Punjab</option>
+              <option>Sindh</option>
+              <option>Khyber Pakhtunkhwa</option>
+              <option>Balochistan</option>
+            </select>
+          </div>
+          <div class="unions-grid" id="unions-grid"></div>
+        </div>
+      </section>
+
+      <!-- ══ 2FA ══ -->
+      <section id="view-security-2fa" class="view">
+        <div class="glass" style="max-width:400px;margin:40px auto;padding:clamp(24px,5vw,40px);text-align:center;">
+          <div
+            style="width:60px;height:60px;border-radius:50%;background:var(--green-l);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+            <i data-lucide="shield-check" style="width:28px;height:28px;"></i>
+          </div>
+          <h3 style="margin-bottom:8px;">Identity Verification</h3>
+          <p class="text-muted" style="font-size:.88rem;">A code has been sent to your Pakistani mobile number.</p>
+          <div class="otp-row">
+            <input class="otp-input form-input" maxlength="1" value="4" readonly>
+            <input class="otp-input form-input" maxlength="1" value="8" readonly>
+            <input class="otp-input form-input" maxlength="1" placeholder="•">
+            <input class="otp-input form-input" maxlength="1" placeholder="•">
+          </div>
+          <button class="btn btn-primary w-full" style="padding:13px;" onclick="ui.verify2FA()">Verify &amp;
+            Enter</button>
+          <p class="text-muted mt-sm" style="font-size:.84rem;">Didn't receive? <a
+              style="color:var(--green);font-weight:700;cursor:pointer;">Resend OTP</a></p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- AI CHAT BUBBLE -->
+    <button id="ai-bubble" onclick="ai.toggle()"><i data-lucide="bot"></i></button>
+
+    <!-- AI CHAT PANEL -->
+    <div id="ai-panel">
+      <div class="ai-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="ai-bot-icon"><i data-lucide="bot"></i></div>
+          <div>
+            <div style="font-weight:700;font-size:.92rem;">PakConnect AI</div>
+            <div style="font-size:.7rem;opacity:.8;">Urdu &amp; English </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;align-items:center;">
+          <button id="lang-btn" onclick="ai.toggleLang()"
+            style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 10px;font-size:.72rem;font-weight:700;cursor:pointer;">اردو</button>
+          <button onclick="ai.toggle()"
+            style="background:none;border:none;color:#fff;cursor:pointer;font-size:1.4rem;line-height:1;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">&times;</button>
+        </div>
+      </div>
+      <div class="ai-messages" id="ai-msgs"></div>
+      <div class="ai-input-row">
+        <input type="text" id="ai-input" class="form-input" style="flex:1;" placeholder="Ask in Urdu or English…"
+          onkeydown="if(event.key==='Enter')ai.send()">
+        <button class="btn btn-primary btn-sm" style="border-radius:9px;" onclick="ai.send()"><i data-lucide="send"
+            style="width:15px;height:15px;"></i></button>
+      </div>
+    </div>
+
+    <!-- VERIFICATION CHAT MODAL -->
+    <div id="chat-modal" class="modal-bg">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <div class="avatar" style="width:36px;height:36px;background:rgba(255,255,255,.22);" id="chat-av">U</div>
+            <div>
+              <div style="font-weight:700;" id="chat-name">Union Member</div>
+              <div style="font-size:.7rem;opacity:.8;">Verification Officer</div>
+            </div>
+          </div>
+          <button onclick="ngo.closeChat()"
+            style="background:none;border:none;color:#fff;cursor:pointer;font-size:1.4rem;line-height:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">&times;</button>
+        </div>
+        <div class="modal-messages" id="chat-messages"></div>
+        <div class="modal-footer">
+          <input type="text" id="chat-input" class="form-input" style="flex:1;"
+            placeholder="Type a professional inquiry…" onkeydown="if(event.key==='Enter')ngo.sendMsg()">
+          <button class="btn btn-primary btn-sm" style="border-radius:9px;" onclick="ngo.sendMsg()"><i
+              data-lucide="send" style="width:15px;height:15px;"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <!-- SECURITY AUDIT MODAL -->
+    <div id="security-modal">
+      <div class="sec-modal-inner">
+        <div class="sec-modal-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div
+              style="width:32px;height:32px;border-radius:9px;background:rgba(5,150,105,.25);display:flex;align-items:center;justify-content:center;">
+              <i data-lucide="shield-check" style="width:17px;height:17px;color:#6ee7b7;"></i>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:.95rem;">Security Audit Report</div>
+              <div style="font-size:.7rem;opacity:.7;">ML-Powered • Multi-Factor Analysis</div>
+            </div>
+          </div>
+          <button onclick="security.closeModal()"
+            style="background:none;border:none;color:#fff;cursor:pointer;font-size:1.4rem;line-height:1;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">&times;</button>
+        </div>
+        <div id="security-audit-content" style="padding:20px;"></div>
+      </div>
+    </div>
+
+    <footer
+      style="padding:48px 0 calc(40px + var(--nav-h));border-top:1px solid var(--border);margin-top:56px;position:relative;z-index:1;">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:36px;">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;display:flex;align-items:center;gap:14px;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#059669,#0d9488);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#fff;flex-shrink:0;">MS</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:.95rem;color:var(--text);">Muhammad Sameer Khan</div>
+              <div style="font-size:.74rem;color:var(--green);font-weight:600;margin-top:2px;">Full-Stack Developer</div>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <a href="https://www.linkedin.com/in/muhammad-sameer-khan-0905a62a4" target="_blank" class="social-btn li" style="width:28px;height:28px;" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 11.021-4.125 2.063 2.063 0 01-.021 4.125zM6.115 20.452H3.554V9h2.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;display:flex;align-items:center;gap:14px;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0d9488);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#fff;flex-shrink:0;">MH</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:.95rem;color:var(--text);">Muhammad Hasnain</div>
+              <div style="font-size:.74rem;color:#2563eb;font-weight:600;margin-top:2px;">ML Engineer & Founder</div>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <a href="https://www.facebook.com/share/1GjQVqR41q/?mibextid=wwXIfr" target="_blank" class="social-btn fb" style="width:28px;height:28px;" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                <a href="https://www.instagram.com/its.hasnu?igsh=djRmcGZ0eGg3aGEx&utm_source=qr" target="_blank" class="social-btn ig" style="width:28px;height:28px;" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.584-.071 4.85c-.055 1.17-.249 1.805-.415 2.227-.217.562-.477.96-.896 1.382-.42.419-.819.679-1.381.896-.422.164-1.056.36-2.227.413-1.266.057-1.646.07-4.85.07s-3.584-.015-4.85-.071c-1.17-.055-1.805-.249-2.227-.415-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.057-1.266-.07-1.646-.07-4.85s.015-3.584.071-4.85c.055-1.17.249-1.805.415-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.265-.057 1.645-.07 4.85-.07zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-9.145a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/></svg></a>
+                <a href="https://www.linkedin.com/in/hasnukhan?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="social-btn li" style="width:28px;height:28px;" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 11.021-4.125 2.063 2.063 0 01-.021 4.125zM6.115 20.452H3.554V9h2.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+                <a href="https://www.hasnain360.com" target="_blank" class="social-btn web" style="width:28px;height:28px;" title="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin-bottom:24px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="logo" style="font-size:1.1rem;opacity:.8;">PakConnect</div>
+            <p style="font-size:.76rem;color:var(--muted);">&copy; 2026 PakConnect. All rights reserved.</p>
+          </div>
+
+          <!-- Social Links Central -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <span style="font-size:.72rem;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--muted);opacity:.7;">Connect with Founder</span>
+            <div class="social-row">
+              <a href="https://www.facebook.com/share/1GjQVqR41q/?mibextid=wwXIfr" target="_blank" class="social-btn fb" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+              <a href="https://www.instagram.com/its.hasnu?igsh=djRmcGZ0eGg3aGEx&utm_source=qr" target="_blank" class="social-btn ig" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.584-.071 4.85c-.055 1.17-.249 1.805-.415 2.227-.217.562-.477.96-.896 1.382-.42.419-.819.679-1.381.896-.422.164-1.056.36-2.227.413-1.266.057-1.646.07-4.85.07s-3.584-.015-4.85-.071c-1.17-.055-1.805-.249-2.227-.415-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.057-1.266-.07-1.646-.07-4.85s.015-3.584.071-4.85c.055-1.17.249-1.805.415-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.265-.057 1.645-.07 4.85-.07zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-9.145a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/></svg></a>
+              <a href="https://www.linkedin.com/in/hasnukhan?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="social-btn li" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 11.021-4.125 2.063 2.063 0 01-.021 4.125zM6.115 20.452H3.554V9h2.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+              <a href="https://www.hasnain360.com" target="_blank" class="social-btn web" title="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+            <div style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(5,150,105,.1),rgba(37,99,235,.08));border:1px solid var(--border2);border-radius:12px;padding:8px 16px;">
+              <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#059669,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.7rem;color:#fff;">H</div>
+              <div>
+                <div style="font-weight:800;font-size:.85rem;color:var(--text);">Hasnain360</div>
+                <div style="font-size:.62rem;color:var(--muted);">Tech & Innovation Studio · Pakistan</div>
+              </div>
+            </div>
+            <p style="font-size:.7rem;color:var(--muted);text-align:right;">🔐 ML Scam Detection &nbsp;&middot;&nbsp; 🇵🇰 Built for Pakistan</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ── DATA ──────────────────────────────────────────
+    const GEO = {
+      "Punjab": ["Lahore", "Faisalabad", "Rawalpindi", "Multan", "Gujranwala", "Sargodha", "Bahawalpur", "Sialkot", "Sheikhupura", "Rahim Yar Khan"],
+      "Sindh": ["Karachi", "Hyderabad", "Sukkur", "Larkana", "Nawabshah", "Mirpur Khas", "Badin", "Thatta", "Shikarpur"],
+      "Khyber Pakhtunkhwa": ["Peshawar", "Mardan", "Swat", "Abbottabad", "Kohat", "Bannu", "Mansehra", "Dera Ismail Khan", "Chitral"],
+      "Balochistan": ["Quetta", "Gwadar", "Khuzdar", "Turbat", "Chagai", "Loralai", "Sibi", "Lasbela"],
+      "Islamabad": ["Islamabad Capital Territory"],
+      "AJK": ["Muzaffarabad", "Mirpur", "Kotli", "Rawalakot"],
+      "Gilgit-Baltistan": ["Gilgit", "Skardu", "Hunza", "Diamer"]
+    };
+    const CITIES = [
+      { n: "Karachi", a: "KHI", prov: "Sindh", count: 1240 },
+      { n: "Lahore", a: "LHR", prov: "Punjab", count: 980 },
+      { n: "Islamabad", a: "ISB", prov: "Capital", count: 560 },
+      { n: "Peshawar", a: "PEW", prov: "KP", count: 420 },
+      { n: "Quetta", a: "QTA", prov: "Baloch", count: 310 },
+      { n: "Multan", a: "MUX", prov: "Punjab", count: 280 },
+      { n: "Faisalabad", a: "LYP", prov: "Punjab", count: 350 },
+      { n: "Rawalpindi", a: "RWP", prov: "Punjab", count: 290 }
+    ];
+    const INIT_POSTS = [
+      { id: 1, author: "Ali Raza", area: "Gulberg, Lahore", city: "Lahore", type: "citizen", content: "Major water pipeline burst on Mall Road. It's been 4 hours and thousands of gallons are being wasted. Need urgent attention from WASA.", time: "2h ago", hashtag: "#WaterUrgency", likes: 24, comments: 6, status: "pending", verifications: ["Usman", "Saira", "Hassan"], fv: { t: 18, f: 2 }, trust: 92 },
+      { id: 2, author: "Fatima Khalid", area: "Orangi Town, Karachi", city: "Karachi", type: "citizen", content: "Street lights are not working for the last 3 weeks. It's very dangerous for women and children at night.", time: "8h ago", hashtag: "#Safety", likes: 12, comments: 3, status: "resolved", response: { ngo: "Karachi Development Hub", msg: "Our team has installed 15 new LED street lights in Orangi Sector 11. Thank you for reporting.", date: "2026-04-20" }, fv: { t: 10, f: 0 }, trust: 95 },
+      { id: 3, author: "Zeeshan Khan", area: "Peshawar City", city: "Peshawar", type: "citizen", content: "Educational supplies have not reached the local primary school. The children are sitting on floors.", time: "1d ago", hashtag: "#Education", likes: 45, comments: 9, status: "pending", fv: { t: 40, f: 3 }, trust: 88 },
+      { id: 4, author: "Sara Ahmed", area: "Islamabad Sector G-9", city: "Islamabad", type: "citizen", content: "Garbage collection has been paused for 4 days. Massive health hazard in the sector.", time: "3h ago", hashtag: "#Sanitation", likes: 18, comments: 4, status: "resolved", response: { ngo: "Green Islamabad Initiative", msg: "Sanitation trucks dispatched to Sector G-9. Normal schedule resumes tomorrow.", date: "2026-04-19" }, fv: { t: 16, f: 1 }, trust: 94 },
+      { id: 5, author: "Hamza Malik", area: "DHA Phase 6, Lahore", city: "Lahore", type: "citizen", content: "Potholes on the main road are causing severe traffic delays and vehicle damage. Ongoing for 2 months with no response.", time: "12h ago", hashtag: "#Infrastructure", likes: 31, comments: 5, status: "pending", verifications: ["Usman", "Sara"], fv: { t: 28, f: 2 }, trust: 85 },
+      { id: 6, author: "Aisha Bibi", area: "Quetta, Balochistan", city: "Quetta", type: "citizen", content: "EMERGENCY: Local clinic is running out of basic medicine supplies for children. Need urgent NGO support — children are falling ill.", time: "1d ago", hashtag: "#HealthImpact", likes: 56, comments: 11, status: "pending", verifications: ["Zahid", "Mariam"], fv: { t: 52, f: 1 }, trust: 90, emergency: true }
+    ];
+    const INIT_SKILLS = [
+      { id: 1, author: "Ahmad Farooq", city: "Lahore", teach: "Python Programming", learn: "Graphic Design", time: "1d ago" },
+      { id: 2, author: "Nadia Hussain", city: "Karachi", teach: "English Speaking", learn: "Mobile App Dev", time: "3h ago" },
+      { id: 3, author: "Bilal Sheikh", city: "Islamabad", teach: "Web Design (HTML/CSS)", learn: "Digital Marketing", time: "2d ago" },
+      { id: 4, author: "Sana Mirza", city: "Peshawar", teach: "Urdu Content Writing", learn: "Video Editing", time: "5h ago" }
+    ];
+    const NOTIFS = [
+      { title: "Consensus Reached", text: "Your Gulberg Water report verified by 3 local members.", time: "2h ago", icon: "shield-check", col: "var(--green)" },
+      { title: "NGO Action Initiated", text: "Karachi Development Hub responded to the Orangi report.", time: "5h ago", icon: "zap", col: "#d97706" },
+      { title: "Skill Match Found", text: "Someone in Lahore wants to swap Python for your design skills.", time: "1d ago", icon: "users", col: "#7c3aed" }
+    ];
+    const NGOS = [
+      { name: "Edhi Foundation", focus: "Healthcare & Welfare" },
+      { name: "Saylani Trust", focus: "Food & Social Service" },
+      { name: "Akhuwat", focus: "Micro-finance & Education" }
+    ];
+
+    // ── STATE ─────────────────────────────────────────
+    const state = {
+      user: JSON.parse(localStorage.getItem('pkc_u')) || null,
+      posts: JSON.parse(localStorage.getItem('pkc_p')) || INIT_POSTS,
+      skills: JSON.parse(localStorage.getItem('pkc_s')) || INIT_SKILLS,
+      save() { localStorage.setItem('pkc_p', JSON.stringify(this.posts)); localStorage.setItem('pkc_s', JSON.stringify(this.skills)); },
+      updateUser(u) { this.user = u; localStorage.setItem('pkc_u', JSON.stringify(u)); this.renderNav(); },
+      logout() { this.user = null; localStorage.removeItem('pkc_u'); router.go('landing'); this.renderNav(); },
+      resetAll() { if (confirm("Reset demo data?")) { localStorage.clear(); location.reload(); } },
+      renderNav() {
+        const nav = document.getElementById('top-nav');
+        nav.innerHTML = this.user ? `
+      <div style="display:flex;gap:11px;align-items:center;">
+        <button class="btn-icon" title="Search" onclick="router.go('search')"><i data-lucide="search" style="width:17px;height:17px;"></i></button>
+        <button class="btn-icon" title="Feed" onclick="router.go('feed')"><i data-lucide="layout" style="width:17px;height:17px;"></i></button>
+        <button class="btn-icon" style="position:relative;" title="Notifications" onclick="router.go('feed');setTimeout(()=>feed.tab('notifications'),80)">
+          <i data-lucide="bell" style="width:17px;height:17px;"></i>
+          <span style="position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700;">3</span>
+        </button>
+        <div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="router.go('profile')">
+          <div class="avatar" style="width:30px;height:30px;font-size:.8rem;">${this.user.name[0]}</div>
+          <span style="font-weight:600;font-size:.88rem;">${this.user.name.split(' ')[0]}</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="state.logout()">Logout</button>
+        <button class="btn-icon" onclick="ui.toggleTheme()" title="Toggle theme"><i data-lucide="moon" id="theme-ic" style="width:17px;height:17px;"></i></button>
+      </div>
+    ` : `
+      <div style="display:flex;gap:9px;align-items:center;">
+        <button class="btn btn-outline btn-sm" onclick="router.go('login')">Login</button>
+        <button class="btn btn-primary btn-sm" onclick="router.go('register')">Register 🇵🇰</button>
+        <button class="btn-icon" onclick="ui.toggleTheme()" title="Toggle theme"><i data-lucide="moon" id="theme-ic" style="width:17px;height:17px;"></i></button>
+      </div>
+    `;
+        const av = document.getElementById('user-avatar-sm'), nm = document.getElementById('user-name-sm'),
+          ct = document.getElementById('user-city-sm'), pa = document.getElementById('post-avatar'),
+          pb = document.getElementById('user-pk-badge');
+        if (this.user) {
+          if (av) av.textContent = this.user.name[0]; if (nm) nm.textContent = this.user.name;
+          if (ct) ct.textContent = (this.user.district || '') + ' Hub'; if (pa) pa.textContent = this.user.name[0];
+          if (pb && this.user.contact && this.user.contact.startsWith('+92')) pb.style.display = 'inline-flex';
+        }
+        lucide.createIcons(); ui.syncTheme();
+      }
+    };
+
+    // ── UI ────────────────────────────────────────────
+    const ui = {
+      toggleTheme() {
+        const d = document.body.getAttribute('data-theme') === 'dark';
+        document.body.setAttribute('data-theme', d ? 'light' : 'dark');
+        localStorage.setItem('pkc_t', d ? 'light' : 'dark'); this.syncTheme();
+      },
+      syncTheme() {
+        const d = document.body.getAttribute('data-theme') === 'dark';
+        document.querySelectorAll('#theme-ic').forEach(el => el.setAttribute('data-lucide', d ? 'sun' : 'moon'));
+        lucide.createIcons();
+      },
+      verify2FA() {
+        ui.toast("Identity verified. Welcome to PakConnect.", "shield-check");
+        setTimeout(() => router.go(state.user?.type === 'ngo' ? 'ngo-dashboard' : 'feed'), 500);
+      },
+      toast(msg, icon = 'check-circle', type = '') {
+        const c = document.getElementById('toast-container'), t = document.createElement('div');
+        t.className = 'toast ' + (type || '');
+        t.innerHTML = `<i data-lucide="${icon}" style="width:17px;height:17px;flex-shrink:0;"></i><span>${msg}</span>`;
+        c.appendChild(t); lucide.createIcons();
+        setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(110%)'; setTimeout(() => t.remove(), 280); }, 3400);
+      }
+    };
+
+    // ── ROUTER ────────────────────────────────────────
+    const router = {
+      go(v) {
+        document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+        const el = document.getElementById('view-' + v);
+        if (el) {
+          el.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' });
+          // Sync bottom nav
+          document.querySelectorAll('#bottom-nav .nav-item').forEach(ni => ni.classList.remove('active'));
+          const bMap = { landing: 'bnav-landing', feed: 'bnav-feed', search: 'bnav-search', profile: 'bnav-profile', skillswap: 'bnav-skillswap' };
+          if (bMap[v]) { const b = document.getElementById(bMap[v]); if (b) b.classList.add('active'); }
+          if (ai.isOpen) ai.toggle();
+          if (v === 'feed') { feed.render(); feed.buildStrip(); }
+          if (v === 'ngo-dashboard') ngo.render();
+          if (v === 'profile') profile.render();
+          if (v === 'skillswap') skillswap.render();
+          if (v === 'search') search.buildTags();
+        }
+      }
+    };
+
+    // ── GEO ──────────────────────────────────────────
+    const geo = {
+      init() {
+        const sel = document.getElementById('reg-province');
+        Object.keys(GEO).forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o); });
+      },
+      change(p) {
+        const ds = document.getElementById('reg-district');
+        ds.innerHTML = '<option value="">Select District</option>';
+        if (p && GEO[p]) GEO[p].forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; ds.appendChild(o); });
+      }
+    };
+
+    // ── CITY HUBS ─────────────────────────────────────
+    function buildCityHubs() {
+      const g = document.getElementById('city-hubs-grid'); if (!g) return;
+      g.innerHTML = CITIES.map(c => `
+    <div class="city-card" onclick="router.go('register')">
+      <div class="city-abbr">${c.a}</div>
+      <div class="city-name">${c.n}</div>
+      <div class="city-count">${c.count.toLocaleString()} members</div>
+      <div style="margin-top:7px;"><span class="badge badge-green" style="font-size:.62rem;">${c.prov}</span></div>
+    </div>`).join('');
+    }
+
+    // ── FEED ──────────────────────────────────────────
+    const feed = {
+      filter: 'global', city: 'all', selImg: null,
+
+      buildStrip() {
+        const s = document.getElementById('city-strip'); if (!s) return;
+        s.innerHTML = ['all', ...CITIES.map(c => c.n)].map(c => `
+      <div class="city-chip${this.city === c ? ' active' : ''}" onclick="feed.setCity('${c}')">
+        ${c === 'all' ? '🌍 All' : c}
+      </div>`).join('');
+      },
+      setCity(c) { this.city = c; this.render(); this.buildStrip(); },
+
+      tab(t) {
+        this.filter = t;
+        // Sync bottom nav for alerts
+        document.querySelectorAll('#bottom-nav .nav-item').forEach(ni => ni.classList.remove('active'));
+        if (t === 'notifications') {
+          const b = document.getElementById('bnav-alerts'); if (b) b.classList.add('active');
+        } else {
+          const b = document.getElementById('bnav-feed'); if (b) b.classList.add('active');
+        }
+        // Update sidebar nav buttons
+        ['global', 'union', 'emergency', 'notifications'].forEach(x => {
+          const b = document.getElementById('nav-' + x); if (!b) return;
+          const active = x === t;
+          b.style.background = active ? 'var(--green-xs)' : 'none';
+          b.style.color = active ? 'var(--green)' : (x === 'emergency' ? '#dc2626' : 'var(--muted)');
+          b.style.border = active ? '1.5px solid var(--border2)' : 'none';
+        });
+        // Update top tabs
+        ['global', 'union', 'trending', 'emergency'].forEach((x, i) => {
+          const tb = document.getElementById('tab-' + x); if (tb) tb.classList.toggle('active', x === t);
+        });
+        this.render();
+        if (t === 'notifications') { const b = document.getElementById('notif-dot'); if (b) b.style.display = 'none'; }
+      },
+
+      render() {
+        const list = document.getElementById('posts-list'); if (!list) return;
+        if (this.filter === 'notifications') { this.renderNotifs(); return; }
+        let posts = [...state.posts];
+        if (this.filter === 'union' && state.user) posts = posts.filter(p => p.city.toLowerCase() === (state.user.district || '').toLowerCase());
+        if (this.filter === 'trending') posts = [...posts].sort((a, b) => b.likes - a.likes);
+        if (this.filter === 'emergency') posts = posts.filter(p => p.emergency);
+        if (this.city !== 'all') posts = posts.filter(p => p.city === this.city);
+        if (!posts.length) {
+          list.innerHTML = `<div class="card" style="padding:44px;text-align:center;">
+        <i data-lucide="inbox" style="width:40px;height:40px;opacity:.3;margin:0 auto 14px;display:block;"></i>
+        <h4>No reports found</h4>
+        <p class="text-muted mt-sm">Be the first to report an issue here.</p>
+      </div>`;
+          lucide.createIcons(); return;
+        }
+        list.innerHTML = posts.map(p => this.renderPost(p)).join('');
+        this.renderSidebars(); lucide.createIcons();
+      },
+
+      renderPost(p) {
+        const vc = p.verifications?.length || 0, tv = p.fv?.t || 0, fv = p.fv?.f || 0, tot = tv + fv || 1, pct = Math.round(tv / tot * 100);
+        const trust = p.trust || 50;
+        const trustClass = trust >= 80 ? 'trust-high' : trust >= 50 ? 'trust-mid' : 'trust-low';
+        const isTrusted = trust >= 85;
+        return `
+    <div class="glass post-card${p.emergency ? ' post-emergency' : ''}" style="padding:18px;position:relative;" >
+      ${p.emergency ? '<div class="emergency-bar"></div>' : ''}
+      <div class="post-head">
+        <div class="avatar" style="width:38px;height:38px;font-size:.88rem;${p.emergency ? 'background:linear-gradient(135deg,#dc2626,#ef4444);' : ''}"> ${p.author[0]}</div>
+        <div class="post-meta">
+          <div class="author">
+            ${p.author}
+            <span class="badge ${p.type === 'citizen' ? 'badge-blue' : 'badge-teal'}" style="font-size:.6rem;">${p.type === 'citizen' ? 'Citizen' : 'NGO'}</span>
+            ${vc >= 3 ? '<span class="badge badge-gold" style="font-size:.6rem;">✅ Authenticated</span>' : ''}
+            ${isTrusted ? '<span class="badge" style="font-size:.6rem;background:linear-gradient(135deg,#059669,#0d9488);color:#fff;">💎 Trusted Reporter</span>' : ''}
+            ${p.status === 'resolved' ? '<span class="badge badge-green" style="font-size:.6rem;">Resolved</span>' : ''}
+            <span class="trust-pill ${trustClass}" title="Click to view ML Security Audit" onclick="security.showAudit(${p.id})" style="cursor:pointer;">${trust}% 🔍</span>
+          </div>
+          <div class="location"><i data-lucide="map-pin" style="width:11px;height:11px;"></i>${p.area} &middot; ${p.time}</div>
+        </div>
+      </div>
+      ${trust < 30 ? `<div style="padding:10px 14px;margin:10px 0;background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.2);border-radius:10px;font-size:.82rem;color:#dc2626;display:flex;gap:8px;align-items:center;"><i data-lucide="alert-triangle" style="width:15px;height:15px;flex-shrink:0;"></i><span><strong>⚠️ AI Caution:</strong> Low trust score detected. Community verification recommended before sharing.</span></div>` : ''}
+      <div class="post-body" style="${trust < 30 ? 'filter:blur(2.5px);pointer-events:none;user-select:none;' : ''}"><span class="post-hashtag">${p.hashtag || ''}</span> ${p.content}</div>
+      ${trust < 30 ? `<div style="text-align:center;margin-top:6px;"><button class="btn btn-ghost btn-sm" onclick="security.showAudit(${p.id})" style="font-size:.78rem;"><i data-lucide="eye" style="width:13px;height:13px;"></i> View Security Audit</button></div>` : ''}
+      ${p.img ? `<img src="${p.img}" class="post-img" alt="Report photo">` : ''}
+      ${p.response ? `
+        <div class="post-response">
+          <div class="ngo-name"><i data-lucide="shield-check" style="width:14px;height:14px;color:var(--green);"></i> Official NGO Response — ${p.response.ngo}</div>
+          <p>${p.response.msg}</p>
+          <div class="resp-date">Action on ${p.response.date}</div>
+        </div>`: ''}
+      <div class="fact-check">
+        <div class="fact-title"><i data-lucide="check-square" style="width:12px;height:12px;"></i> Community Fact Check</div>
+        <div class="fact-btns">
+          <button class="btn btn-sm" style="padding:4px 10px;background:var(--green-l);color:var(--green);border-radius:7px;font-size:.74rem;" onclick="feed.vote(${p.id},'t')">✅ True (${tv})</button>
+          <button class="btn btn-sm" style="padding:4px 10px;background:#fee2e2;color:#dc2626;border-radius:7px;font-size:.74rem;" onclick="feed.vote(${p.id},'f')">❌ Fake (${fv})</button>
+          <div class="fact-bar-wrap"><div class="fact-bar" style="width:${pct}%"></div></div>
+          <span class="fact-pct">${pct}% true</span>
+        </div>
+      </div>
+      <div class="post-actions">
+        <button class="act-btn" onclick="feed.like(${p.id})"><i data-lucide="heart" style="width:15px;height:15px;"></i> ${p.likes || 0}</button>
+        <button class="act-btn"><i data-lucide="message-circle" style="width:15px;height:15px;"></i> ${p.comments || 0}</button>
+        <button class="act-btn"><i data-lucide="share-2" style="width:15px;height:15px;"></i> Share</button>
+        ${vc < 3 && !p.response ? `<button class="act-btn" style="color:var(--green);" onclick="feed.verify(${p.id})"><i data-lucide="shield" style="width:15px;height:15px;"></i> Verify (${vc}/3)</button>` : ''}
+        <button class="act-btn" onclick="security.showAudit(${p.id})" style="color:#7c3aed;"><i data-lucide="shield-alert" style="width:15px;height:15px;"></i> ML Audit</button>
+        <button class="act-btn" style="margin-left:auto;" onclick="feed.translate(${p.id})"><i data-lucide="languages" style="width:15px;height:15px;"></i> Translate</button>
+      </div>
+      <div id="tr-${p.id}" style="display:none;margin-top:8px;padding:9px 13px;background:var(--green-xs);border-radius:9px;font-size:.84rem;color:var(--muted);"></div>
+    </div>`;
+      },
+
+      renderNotifs() {
+        document.getElementById('posts-list').innerHTML = `<div>
+      <h4 style="margin-bottom:16px;font-size:1.1rem;">🔔 Notifications</h4>
+      ${NOTIFS.map(n => `
+        <div class="card" style="margin-bottom:12px;display:flex;gap:13px;align-items:center;cursor:pointer;padding:16px;">
+          <div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:${n.col}22;color:${n.col};display:flex;align-items:center;justify-content:center;"><i data-lucide="${n.icon}" style="width:19px;height:19px;"></i></div>
+          <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:.92rem;">${n.title}</div><div class="text-muted" style="font-size:.82rem;word-break:break-word;">${n.text}</div><div style="font-size:.7rem;color:var(--muted);margin-top:3px;">${n.time}</div></div>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:.3;flex-shrink:0;"></i>
+        </div>`).join('')}
+    </div>`; lucide.createIcons();
+      },
+
+      renderSidebars() {
+        const nl = document.getElementById('ngo-list');
+        if (nl) nl.innerHTML = NGOS.map(n => `
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div class="avatar" style="width:28px;height:28px;font-size:.75rem;">${n.name[0]}</div>
+        <div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.name}</div><div class="text-muted" style="font-size:.7rem;">${n.focus}</div></div>
+        <button class="btn btn-outline btn-sm" style="font-size:.7rem;padding:3px 9px;flex-shrink:0;">Follow</button>
+      </div>`).join('');
+        const tl = document.getElementById('trending-list');
+        if (tl) tl.innerHTML = [{ t: "#CleanWater", c: "2.4k", a: "Punjab" }, { t: "#SolarSindh", c: "1.2k", a: "Sindh" }, { t: "#EduKPK", c: "900", a: "KP" }, { t: "#RoadsISB", c: "650", a: "Capital" }, { t: "#Emergency", c: "430", a: "National" }]
+          .map(i => `<div style="padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="search.byTag('${i.t}')"><div style="font-weight:700;color:var(--green);font-size:.85rem;">${i.t}</div><div class="text-muted" style="font-size:.72rem;">${i.c} posts &middot; ${i.a}</div></div>`).join('');
+      },
+
+      like(id) { const p = state.posts.find(x => x.id === id); if (p) { p.likes++; state.save(); this.render(); } },
+      vote(id, v) { const p = state.posts.find(x => x.id === id); if (p) { if (!p.fv) p.fv = { t: 0, f: 0 }; p.fv[v]++; state.save(); this.render(); ui.toast(v === 't' ? 'Voted: True' : 'Voted: Fake', v === 't' ? 'check-circle' : 'x-circle'); } },
+      verify(id) {
+        if (!state.user) { ui.toast('Please login to verify reports', 'alert-circle', 'error'); return; }
+        const p = state.posts.find(x => x.id === id);
+        if (p) {
+          if (!p.verifications) p.verifications = [];
+          if (p.verifications.includes(state.user.name)) { ui.toast('Already verified!', 'info'); return; }
+          p.verifications.push(state.user.name);
+          state.save(); this.render();
+          ui.toast(p.verifications.length >= 3 ? 'Report authenticated — NGOs notified!' : 'Verification ' + p.verifications.length + '/3 recorded', 'shield-check');
+        }
+      },
+      async translate(id) {
+        const p = state.posts.find(x => x.id === id), box = document.getElementById('tr-' + id);
+        if (!p || !box) return;
+        if (box.style.display === 'block') { box.style.display = 'none'; return; }
+        box.style.display = 'block'; box.textContent = '🔄 Translating…';
+        try {
+          const isUrdu = /[\u0600-\u06FF]/.test(p.content);
+          const prompt = isUrdu ? `Translate to English in 1-2 sentences: "${p.content}"` : `Translate to Urdu in 1-2 sentences: "${p.content}"`;
+          const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 200, messages: [{ role: 'user', content: prompt }] }) });
+          const d = await r.json();
+          box.textContent = (isUrdu ? '🇬🇧 English: ' : '🇵🇰 Urdu: ') + (d.content?.[0]?.text || 'Translation unavailable');
+        } catch (e) { box.textContent = '⚠️ Translation unavailable.'; }
+      },
+      onImg(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { this.selImg = ev.target.result; document.getElementById('img-preview').src = this.selImg; document.getElementById('img-preview-box').style.display = 'block'; }; r.readAsDataURL(f); },
+      clearImg() { this.selImg = null; document.getElementById('img-file').value = ''; document.getElementById('img-preview-box').style.display = 'none'; },
+      toggleExtras() { const e = document.getElementById('post-extras'); const isHidden = e.style.display === 'none' || !e.style.display; e.style.display = isHidden ? 'flex' : 'none'; lucide.createIcons(); },
+      post() {
+        const ci = document.getElementById('post-input'), li = document.getElementById('loc-input'), ti = document.getElementById('tag-input'), em = document.getElementById('is-emergency');
+        if (!ci.value.trim() || !state.user) { ui.toast('Please login and write a report', 'alert-circle', 'error'); return; }
+        let tag = ti.value.trim(); if (!tag) { const m = ci.value.match(/#\w+/); tag = m ? m[0] : '#Report'; } if (!tag.startsWith('#')) tag = '#' + tag;
+        const area = (li.value.trim() || state.user.district || 'Pakistan');
+        state.posts.unshift({ id: Date.now(), author: state.user.name, area, city: state.user.district || '', type: state.user.type || 'citizen', content: ci.value, likes: 0, comments: 0, time: 'Just now', hashtag: tag, img: this.selImg || null, emergency: em?.checked || false, fv: { t: 0, f: 0 }, trust: 70 });
+        state.save(); ci.value = ''; if (li) li.value = ''; if (ti) ti.value = ''; this.clearImg(); if (em) em.checked = false;
+        document.getElementById('post-extras').style.display = 'none'; this.render();
+        ui.toast(em?.checked ? '🚨 Emergency alert sent to community!' : '✅ Report published!', 'check-circle');
+      },
+      postEmergency() {
+        if (!state.user) { router.go('login'); return; }
+        const msg = prompt('Describe the emergency (visible to entire community):', '');
+        if (msg) { state.posts.unshift({ id: Date.now(), author: state.user.name, area: state.user.district || 'Pakistan', city: state.user.district || '', type: 'citizen', content: msg, likes: 0, comments: 0, time: 'Just now', hashtag: '#Emergency', emergency: true, fv: { t: 0, f: 0 }, trust: 70 }); state.save(); this.render(); ui.toast('🚨 Emergency alert sent!', 'alert-triangle', 'error'); }
+      }
+    };
+
+    // ── SKILL SWAP ────────────────────────────────────
+    const skillswap = {
+      render() {
+        const l = document.getElementById('skill-list'); if (!l) return;
+        const sk = JSON.parse(localStorage.getItem('pkc_s')) || INIT_SKILLS;
+        l.innerHTML = sk.map(s => `
+      <div class="card skill-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <div class="avatar" style="width:34px;height:34px;font-size:.86rem;">${s.author[0]}</div>
+          <div><div style="font-weight:700;font-size:.88rem;">${s.author}</div><div class="text-muted" style="font-size:.72rem;">${s.city} &middot; ${s.time}</div></div>
+        </div>
+        <div class="skill-swap-box">
+          <div class="swap-side"><div class="lbl">I Can Teach</div><div class="val">${s.teach}</div></div>
+          <div class="swap-arrow">&#8644;</div>
+          <div class="swap-side right"><div class="lbl">Want to Learn</div><div class="val">${s.learn}</div></div>
+        </div>
+        <button class="btn btn-primary btn-sm w-full" style="border-radius:9px;margin-top:4px;" onclick="ui.toast('Request sent to ${s.author}!','users')">Request Swap</button>
+      </div>`).join('');
+      },
+      toggleForm() { const f = document.getElementById('skill-form'); f.style.display = f.style.display === 'none' || !f.style.display ? 'block' : 'none'; },
+      submit() {
+        const t = document.getElementById('skill-teach').value.trim(), l = document.getElementById('skill-learn').value.trim();
+        if (!t || !l || !state.user) { ui.toast('Fill both fields and log in', 'alert-circle', 'error'); return; }
+        const sk = JSON.parse(localStorage.getItem('pkc_s')) || INIT_SKILLS;
+        sk.unshift({ id: Date.now(), author: state.user.name, city: state.user.district || 'Pakistan', teach: t, learn: l, time: 'Just now' });
+        localStorage.setItem('pkc_s', JSON.stringify(sk));
+        document.getElementById('skill-teach').value = ''; document.getElementById('skill-learn').value = '';
+        document.getElementById('skill-form').style.display = 'none'; this.render(); ui.toast('Skill swap posted!', 'zap');
+      }
+    };
+
+    // ── SEARCH ────────────────────────────────────────
+    const search = {
+      run() {
+        const q = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+        const l = document.getElementById('search-results'); if (!l) return;
+        if (!q) { this.showRecent(); return; }
+        const posts = state.posts.filter(p => p.content.toLowerCase().includes(q) || p.area.toLowerCase().includes(q) || (p.hashtag && p.hashtag.toLowerCase().includes(q)));
+        if (!posts.length) { l.innerHTML = '<div class="card" style="padding:40px;text-align:center;"><h4>No results found</h4><p class="text-muted mt-sm">Try a different keyword or hashtag.</p></div>'; return; }
+        l.innerHTML = posts.map(p => this.postCard(p)).join('');
+      },
+      showRecent() {
+        const l = document.getElementById('search-results'); if (!l) return;
+        const recent = [...state.posts].slice(0, 4);
+        l.innerHTML = `<h4 style="margin-bottom:14px;font-size:.95rem;color:var(--muted);">🕐 Recent Reports</h4>` + recent.map(p => this.postCard(p)).join('');
+      },
+      postCard(p) {
+        return `<div class="card" style="margin-bottom:12px;padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:9px;align-items:center;">
+          <div class="avatar" style="width:34px;height:34px;font-size:.84rem;">${p.author[0]}</div>
+          <div><div style="font-weight:700;">${p.author}</div><div class="text-muted" style="font-size:.76rem;">${p.area} · ${p.time}</div></div>
+        </div>
+        <span class="badge badge-green">${p.hashtag || '#issue'}</span>
+      </div>
+      <p style="margin-top:10px;font-size:.92rem;word-break:break-word;">${p.content}</p>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        ${p.status === 'resolved' ? '<span class="badge badge-green" style="font-size:.7rem;">✅ Resolved</span>' : ''}
+        ${p.emergency ? '<span class="badge badge-red" style="font-size:.7rem;">🚨 Emergency</span>' : ''}
+        <span class="trust-pill ${p.trust >= 80 ? 'trust-high' : p.trust >= 50 ? 'trust-mid' : 'trust-low'}" style="font-size:.68rem;">${p.trust || 70}% Trust</span>
+      </div>
+    </div>`;
+      },
+      byTag(tag) { router.go('search'); setTimeout(() => { const si = document.getElementById('search-input'); if (si) { si.value = tag; this.run(); } }, 80); },
+      buildTags() {
+        const c = document.getElementById('quick-tags'); if (!c || c.children.length) return;
+        ['#Water', '#Education', '#Health', '#Roads', '#Emergency', '#Sanitation'].forEach(t => {
+          const b = document.createElement('button'); b.className = 'city-chip'; b.textContent = t;
+          b.onclick = () => { document.getElementById('search-input').value = t; this.run(); }; c.appendChild(b);
+        });
+        this.showRecent();
+      }
+    };
+
+    // ── PROFILE ───────────────────────────────────────
+    const profile = {
+      render() {
+        if (!state.user) return;
+        const u = state.user;
+        document.getElementById('profile-avatar').textContent = u.name[0];
+        document.getElementById('profile-name').textContent = u.name;
+        document.getElementById('profile-location').textContent = (u.district || '') + (u.province ? ', ' + u.province : '');
+        document.getElementById('profile-type-badge').textContent = u.type === 'ngo' ? 'NGO Account' : 'Citizen';
+        const pb = document.getElementById('profile-pk-badge');
+        if (pb && u.contact && u.contact.startsWith('+92')) pb.style.display = 'inline-flex';
+        const my = state.posts.filter(p => p.author === u.name);
+        document.getElementById('profile-posts-count').textContent = my.length;
+        // Dynamic unions count: based on districts from their city tags
+        const uniqCities = new Set(my.map(p => p.city).filter(Boolean));
+        const unionsEl = document.getElementById('profile-unions');
+        if (unionsEl) unionsEl.textContent = Math.max(1, uniqCities.size + (u.district ? 1 : 0));
+        document.getElementById('profile-impact').textContent = my.reduce((a, p) => a + (p.likes || 0), 0);
+        document.getElementById('profile-posts').innerHTML = my.length ? my.map(p => `
+      <div class="card" style="padding:14px;margin-bottom:10px;border-left:3px solid var(--green);">
+        <div style="font-weight:700;font-size:.9rem;">${p.hashtag || '#Report'} ${p.emergency ? '🚨' : ''} ${p.status === 'resolved' ? '<span class="badge badge-green" style="font-size:.6rem;">Resolved</span>' : ''}</div>
+        <p style="font-size:.87rem;margin-top:5px;word-break:break-word;">${p.content}</p>
+        <div style="display:flex;gap:8px;margin-top:7px;flex-wrap:wrap;align-items:center;">
+          <span class="text-muted" style="font-size:.74rem;">❤️ ${p.likes} likes</span>
+          <span class="trust-pill ${p.trust >= 80 ? 'trust-high' : p.trust >= 50 ? 'trust-mid' : 'trust-low'}" style="font-size:.68rem;">${p.trust || 70}% trust</span>
+        </div>
+      </div>`).join('') : '<div class="card" style="padding:32px;text-align:center;"><p class="text-muted">No reports yet. Be the first to report an issue in your area! 🇵🇰</p></div>';
+      }
+    };
+
+    // ── NGO ───────────────────────────────────────────
+    const ngo = {
+      chat: null,
+      tab(t) {
+        document.querySelectorAll('[id^="ngo-tab"]').forEach(x => x.classList.remove('active'));
+        const el = document.getElementById('ngo-tab-' + t); if (el) el.classList.add('active');
+        document.getElementById('ngo-monitor').style.display = t === 'monitor' ? 'block' : 'none';
+        document.getElementById('ngo-directory').style.display = t === 'directory' ? 'block' : 'none';
+        const hel = document.getElementById('ngo-history'); if (hel) hel.style.display = t === 'history' ? 'block' : 'none';
+        if (t === 'directory') this.renderDir();
+        else if (t === 'history') this.renderHistory();
+        else this.render();
+      },
+      renderHistory() {
+        const el = document.getElementById('ngo-history'); if (!el) return;
+        const resolved = state.posts.filter(p => p.status === 'resolved' && p.response);
+        if (!resolved.length) { el.innerHTML = '<div class="card" style="padding:40px;text-align:center;"><h4>No resolved cases yet.</h4><p class="text-muted mt-sm">Resolved cases will appear here after NGO action.</p></div>'; return; }
+        el.innerHTML = `<div style="margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+      <h4>Resolution History</h4>
+      <span class="badge badge-green">${resolved.length} Cases</span>
+    </div>`+ resolved.map(p => `
+      <div class="card" style="padding:18px;margin-bottom:12px;border-left:4px solid var(--green);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:.9rem;">${p.hashtag || '#Issue'} <span class="badge badge-green" style="font-size:.6rem;">✅ Resolved</span></div>
+            <div class="text-muted" style="font-size:.76rem;margin:4px 0;">${p.area} · ${p.author}</div>
+            <p style="font-size:.84rem;margin:6px 0;word-break:break-word;">${p.content.substring(0, 100)}${p.content.length > 100 ? '…' : ''}</p>
+            <div style="background:var(--green-xs);border-radius:9px;padding:10px 14px;margin-top:8px;font-size:.82rem;border-left:3px solid var(--green);">
+              <div style="font-weight:700;margin-bottom:4px;">🏛️ ${p.response.ngo}</div>
+              <p>${p.response.msg}</p>
+              <div class="text-muted" style="font-size:.72rem;margin-top:4px;">📅 ${p.response.date}</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+            <span class="badge badge-blue" style="font-size:.62rem;">❤️ ${p.likes} likes</span>
+          </div>
+        </div>
+      </div>`).join('');
+        lucide.createIcons();
+      },
+      render() {
+        const il = document.getElementById('ngo-issues'); if (!il) return;
+        const posts = state.posts.filter(p => !p.response);
+        il.innerHTML = posts.slice(0, 6).map(p => {
+          const vc = p.verifications?.length || 0;
+          return `<div class="card" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:150px;">
+            <div style="font-weight:700;font-size:.88rem;">${p.hashtag || '#Issue'} ${p.emergency ? '<span class="badge badge-red" style="font-size:.6rem;">Emergency</span>' : ''}</div>
+            <div class="text-muted" style="font-size:.76rem;">${p.area} &middot; ${p.author}</div>
+            <p style="font-size:.83rem;margin:6px 0;word-break:break-word;">${p.content.substring(0, 90)}…</p>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <div style="height:4px;width:52px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${(vc / 3) * 100}%;background:var(--green);transition:width .4s;"></div></div>
+              <span style="font-size:.7rem;color:var(--muted);">${vc}/3 verified</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+            <button class="btn btn-outline btn-sm" style="font-size:.74rem;" onclick="ngo.openChat('${p.area.split(',')[0].trim()}')">Contact</button>
+            ${vc >= 3 ? `<button class="btn btn-primary btn-sm" style="font-size:.74rem;" onclick="ngo.respond(${p.id})">Act Now</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+        }).join('');
+        this.renderChatList();
+        const sp = document.getElementById('ngo-stat-pending'), sr = document.getElementById('ngo-stat-resolved');
+        if (sp) sp.textContent = posts.length; if (sr) sr.textContent = state.posts.filter(p => p.status === 'resolved').length;
+        lucide.createIcons();
+      },
+      renderDir() {
+        const g = document.getElementById('unions-grid'); if (!g) return;
+        const q = (document.getElementById('union-search')?.value || '').toLowerCase();
+        const pf = document.getElementById('prov-filter')?.value || '';
+        let dists = [];
+        Object.keys(GEO).forEach(p => { if (!pf || p === pf) GEO[p].forEach(d => dists.push({ n: d, p })); });
+        g.innerHTML = dists.filter(d => d.n.toLowerCase().includes(q)).map(d => `
+      <div class="card" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+          <div style="min-width:0;"><div style="font-weight:700;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.n} Union</div><div class="text-muted" style="font-size:.76rem;">${d.p}</div></div>
+          <span class="badge badge-teal" style="font-size:.62rem;flex-shrink:0;">Active</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <div style="flex:1;text-align:center;border-right:1px solid var(--border);"><div style="font-weight:700;">1.2k</div><div style="font-size:.62rem;text-transform:uppercase;color:var(--muted);">Members</div></div>
+          <div style="flex:1;text-align:center;"><div style="font-weight:700;">14</div><div style="font-size:.62rem;text-transform:uppercase;color:var(--muted);">Officers</div></div>
+        </div>
+        <button class="btn btn-primary btn-sm w-full" style="border-radius:9px;" onclick="ngo.openChat('${d.n}')">Contact Members</button>
+      </div>`).join('');
+      },
+      openChat(union) {
+        this.chat = { union, officer: "Officer " + ["Asim", "Bilal", "Zahid", "Nadia"][Math.floor(Math.random() * 4)], msgs: [{ from: false, text: "Salam, this is the " + union + " verification desk. PakConnect NGOs welcome. How may I assist?", t: "Now" }] };
+        document.getElementById('chat-av').textContent = this.chat.officer[0];
+        document.getElementById('chat-name').textContent = this.chat.officer;
+        document.getElementById('chat-modal').classList.add('open');
+        this.renderChat();
+      },
+      renderChat() {
+        const h = document.getElementById('chat-messages'); if (!this.chat) return;
+        h.innerHTML = this.chat.msgs.map(m => `
+      <div style="display:flex;flex-direction:column;align-self:${m.from ? 'flex-end' : 'flex-start'};max-width:82%;">
+        <div class="chat-bubble ${m.from ? 'to' : 'from'}">${m.text}</div>
+        <div class="chat-time">${m.t}</div>
+      </div>`).join('');
+        h.scrollTop = h.scrollHeight;
+      },
+      sendMsg() {
+        const i = document.getElementById('chat-input'); if (!i?.value.trim() || !this.chat) return;
+        this.chat.msgs.push({ from: true, text: i.value, t: 'Now' }); const txt = i.value; i.value = ''; this.renderChat();
+        setTimeout(() => {
+          let r = "Checking site coordinates now. Please wait…";
+          if (txt.toLowerCase().includes("verify") || txt.toLowerCase().includes("true")) r = "Cross-referenced with 3 local members on ground. Report is AUTHENTIC.";
+          if (txt.toLowerCase().includes("emergency") || txt.toLowerCase().includes("urgent")) r = "Emergency protocol activated. Units dispatched to coordinates within 30 minutes.";
+          this.chat.msgs.push({ from: false, text: r, t: 'Now' }); this.renderChat();
+          ui.toast("New message from " + this.chat.officer, "message-circle");
+        }, 1300);
+      },
+      closeChat() { document.getElementById('chat-modal').classList.remove('open'); },
+      renderChatList() {
+        const l = document.getElementById('ngo-chats'); if (!l) return;
+        l.innerHTML = this.chat ? `<div class="card" style="padding:12px;border-left:3px solid var(--green);cursor:pointer;" onclick="ngo.openChat('${this.chat.union}')"><div style="font-weight:700;font-size:.88rem;">${this.chat.union} Union</div><p class="text-muted" style="font-size:.76rem;margin-top:3px;">${this.chat.msgs[this.chat.msgs.length - 1].text.substring(0, 40)}…</p></div>` :
+          '<p class="text-muted" style="font-size:.82rem;text-align:center;padding:24px 0;">No active chats. Contact a union from the directory.</p>';
+      },
+      respond(id) {
+        const p = state.posts.find(x => x.id === id);
+        if (p) { const m = prompt(`Official resolution as ${state.user?.name || 'NGO'}:`, "Our team verified the site. Situation resolved."); if (m) { p.response = { ngo: state.user?.name || 'PakConnect NGO', msg: m, date: new Date().toLocaleDateString() }; p.status = 'resolved'; state.save(); ui.toast('Resolution issued for ' + p.author + "'s report", 'check-circle'); this.render(); } }
+      }
+    };
+
+    // ── SECURITY ENGINE (ML-Powered) ──────────────────
+    const security = {
+      getUserReputation(author) {
+        const myPosts = state.posts.filter(p => p.author === author);
+        if (!myPosts.length) return 50;
+        const totalVotes = myPosts.reduce((a, p) => (a + (p.fv?.t || 0) + (p.fv?.f || 0)), 0);
+        const trueVotes = myPosts.reduce((a, p) => a + (p.fv?.t || 0), 0);
+        return totalVotes > 0 ? Math.round((trueVotes / totalVotes) * 100) : 50;
+      },
+      async auditPost(postId) {
+        const post = state.posts.find(p => p.id === postId); if (!post) return;
+        let score = 50; let flags = [];
+        // 1. BOT DETECTION — typing biometrics
+        const isBotSpeed = post.metadata?.typingDuration < 2000;
+        if (isBotSpeed) { score -= 25; flags.push('🚩 Suspicious Input Velocity (Possible Bot)'); }
+        // 2. AUTHOR REPUTATION
+        const authorRep = this.getUserReputation(post.author);
+        if (authorRep > 80) { score += 20; flags.push(`💎 Trusted Reporter (Reputation: ${authorRep}/100)`); }
+        else if (authorRep < 30) { score -= 30; flags.push(`⚠️ Low Reputation History (${authorRep}/100)`); }
+        // 3. CROSS-POST CORRELATION (coordinated disinformation)
+        const dups = state.posts.filter(p => p.id !== post.id && p.content === post.content).length;
+        if (dups > 0) { score -= 40; flags.push(`🚩 Coordinated Spam — ${dups} identical posts detected`); }
+        // 4. SCAM PATTERN HEURISTICS
+        const c = post.content.toLowerCase();
+        if ((c.includes('03') || c.includes('+92')) && (c.includes('balance') || c.includes('loan') || c.includes('send money'))) { score -= 35; flags.push('🚩 Financial Scam Pattern Detected'); }
+        if (post.img) { score += 10; flags.push('📸 Image Evidence Provided (+10)'); }
+        if (post.verifications?.length >= 3) { score += 15; flags.push('✅ Community Verified by 3+ Members (+15)'); }
+        // 5. IMAGE REFERENCE
+        if (post.area && post.area.length > 5) { score += 5; flags.push('📍 Specific Location Tagged (+5)'); }
+        post.trust = Math.max(0, Math.min(100, Math.round(score)));
+        post.scamFlags = flags;
+        post.auditRep = authorRep;
+        state.save(); feed.render();
+        // 6. AI DEEP ANALYSIS
+        try {
+          const prompt = `Analyze this community report for authenticity. Author reputation: ${authorRep}/100. Bot speed: ${isBotSpeed ? 'YES (suspicious)' : 'NO (human)'}. Duplicate posts: ${dups}. Content: "${post.content.substring(0, 200)}". Return JSON only: {"globalRisk": 0-100, "attackPattern": "none/spam/fraud/disinfo", "explanation": "1-2 sentence technical reasoning"}`;
+          const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 250, messages: [{ role: 'user', content: prompt }] }) });
+          const d = await r.json();
+          const txt = d.content?.[0]?.text || '';
+          const js = txt.substring(txt.indexOf('{'), txt.lastIndexOf('}') + 1);
+          const ai = JSON.parse(js || '{"globalRisk":50,"attackPattern":"none","explanation":"Network analysis inconclusive."}');
+          post.trust = Math.max(0, Math.min(100, Math.round((post.trust * 0.6) + ((100 - ai.globalRisk) * 0.4))));
+          post.aiAudit = ai;
+          state.save(); feed.render();
+        } catch (e) { console.log('AI audit offline — heuristic score used.'); }
+      },
+      showAudit(postId) {
+        const post = state.posts.find(p => p.id === postId); if (!post) return;
+        const modal = document.getElementById('security-modal'), cnt = document.getElementById('security-audit-content');
+        if (!modal) return;
+        const rep = this.getUserReputation(post.author);
+        const typingSec = post.metadata?.typingDuration ? (post.metadata.typingDuration / 1000).toFixed(1) + 's' : 'Not tracked';
+        const trust = post.trust || 70;
+        const col = trust >= 80 ? 'var(--green)' : trust >= 50 ? '#d97706' : '#dc2626';
+        modal.classList.add('open');
+        cnt.innerHTML = `
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="font-size:2rem;font-weight:800;color:${col};">${trust}%</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-top:2px;">Integrated Trust Score</div>
+        <div class="trust-meter"><div class="trust-meter-fill" style="width:${trust}%;background:${col};"></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;">
+        <div class="card" style="padding:10px;text-align:center;">
+          <div style="font-size:.65rem;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Reputation</div>
+          <div style="font-weight:800;color:${rep > 60 ? 'var(--green)' : '#dc2626'};">${rep}/100</div>
+        </div>
+        <div class="card" style="padding:10px;text-align:center;">
+          <div style="font-size:.65rem;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Input Speed</div>
+          <div style="font-weight:800;">${typingSec}</div>
+        </div>
+        <div class="card" style="padding:10px;text-align:center;">
+          <div style="font-size:.65rem;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Verifications</div>
+          <div style="font-weight:800;color:var(--green);">${post.verifications?.length || 0}/3</div>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <h5 style="font-size:.82rem;margin-bottom:8px;color:var(--muted);">🔍 Security Flags</h5>
+        ${(post.scamFlags || ['⚙️ Initial scan only — click Audit to run full ML analysis']).map(f => `<div style="display:flex;align-items:flex-start;gap:6px;margin-bottom:5px;font-size:.82rem;"><span style="flex-shrink:0;">${f.slice(0, 2)}</span><span>${f.slice(2)}</span></div>`).join('')}
+      </div>
+      ${post.aiAudit ? `
+        <div class="card" style="border-color:var(--green);background:rgba(5,150,105,.03);padding:14px;">
+          <h5 style="font-size:.82rem;margin-bottom:8px;display:flex;align-items:center;gap:5px;">
+            <i data-lucide="cpu" style="width:14px;height:14px;color:var(--green);"></i> AI Network Analysis
+          </h5>
+          <p style="font-size:.82rem;line-height:1.5;">${post.aiAudit.explanation}</p>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;">
+            <span>Pattern: <span style="color:var(--green);">${post.aiAudit.attackPattern}</span></span>
+            <span>AI Risk: <span style="color:${post.aiAudit.globalRisk > 60 ? '#dc2626' : 'var(--green)'}">${post.aiAudit.globalRisk}%</span></span>
+          </div>
+        </div>
+      `: `<button class="btn btn-primary w-full" style="padding:11px;" onclick="security.auditPost(${post.id})"><i data-lucide="cpu" style="width:15px;height:15px;"></i> Run Full ML Audit</button>`}
+      <div style="margin-top:14px;text-align:center;">
+        <button class="btn btn-ghost btn-sm" onclick="ui.toast('Report submitted for manual review.','shield-check');security.closeModal()" style="font-size:.78rem;">🚩 Report as False Positive</button>
+      </div>
+    `;
+        lucide.createIcons();
+      },
+      closeModal() { const m = document.getElementById('security-modal'); if (m) m.classList.remove('open'); },
+      getTrustColor(s) { return s > 80 ? 'var(--green)' : s > 40 ? '#d97706' : '#dc2626'; }
+    };
+
+    // ── AI CHAT ───────────────────────────────────────
+    const ai = {
+      isOpen: false, isUrdu: false, hist: [],
+      toggle() {
+        this.isOpen = !this.isOpen;
+        const p = document.getElementById('ai-panel');
+        if (this.isOpen) { p.classList.add('open'); if (!this.hist.length) this.botMsg(this.isUrdu ? "السلام علیکم! میں PakConnect AI ہوں۔ آپ کیا جاننا چاہتے ہیں؟" : "Hello! I'm PakConnect AI. I help you report issues, connect with NGOs, and navigate the platform. Ask me anything!"); }
+        else p.classList.remove('open');
+      },
+      toggleLang() {
+        this.isUrdu = !this.isUrdu;
+        document.getElementById('lang-btn').textContent = this.isUrdu ? 'English' : 'اردو';
+        document.getElementById('ai-input').placeholder = this.isUrdu ? 'اردو میں پوچھیں…' : 'Ask in Urdu or English…';
+        this.botMsg(this.isUrdu ? "اب اردو میں بات کریں۔" : "Switched to English mode!");
+      },
+      botMsg(txt) { const m = document.getElementById('ai-msgs'), d = document.createElement('div'); d.className = 'ai-msg bot'; d.textContent = txt; m.appendChild(d); m.scrollTop = m.scrollHeight; this.hist.push({ role: 'assistant', content: txt }); },
+      showTyping() { const m = document.getElementById('ai-msgs'), d = document.createElement('div'); d.className = 'ai-msg bot'; d.id = 'ai-typing'; d.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>'; m.appendChild(d); m.scrollTop = m.scrollHeight; },
+      hideTyping() { const t = document.getElementById('ai-typing'); if (t) t.remove(); },
+      async send() {
+        const input = document.getElementById('ai-input');
+        const txt = input.value.trim(); if (!txt) return; input.value = '';
+        const m = document.getElementById('ai-msgs'), d = document.createElement('div'); d.className = 'ai-msg user'; d.textContent = txt; m.appendChild(d); m.scrollTop = m.scrollHeight;
+        this.hist.push({ role: 'user', content: txt }); this.showTyping();
+        try {
+          const sys = `You are PakConnect AI, assistant for Pakistan's civic community platform. Respond concisely (2-3 sentences). Current user: ${state.user?.name || 'Guest'}. If the user writes in Urdu, reply in Urdu. If in English, reply in English. Be warm and helpful. 🇵🇰`;
+          const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 300, system: sys, messages: [{ role: 'user', content: txt }] }) });
+          const data = await r.json(); this.hideTyping();
+          this.botMsg(data.content?.[0]?.text || "I'm here to help! Please ask about reporting issues or using PakConnect.");
+        } catch (e) { this.hideTyping(); this.botMsg(this.isUrdu ? "معاف کریں، service دستیاب نہیں۔" : "Sorry, AI service unavailable. Please try again."); }
+      }
+    };
+
+    // ── INIT ──────────────────────────────────────────
+    document.getElementById('register-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = { name: document.getElementById('reg-name').value, type: document.getElementById('reg-type').value, contact: document.getElementById('reg-contact').value, province: document.getElementById('reg-province').value, district: document.getElementById('reg-district').value, joined: new Date().toLocaleDateString() };
+      state.updateUser(u); router.go('security-2fa');
+    });
+    document.getElementById('login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (state.user) router.go('security-2fa');
+      else { ui.toast('No account found. Please register.', 'alert-circle', 'error'); router.go('register'); }
+    });
+
+    function animateStats() {
+      document.querySelectorAll('[data-target]').forEach(el => {
+        const target = parseInt(el.getAttribute('data-target')); let n = 0; const step = Math.ceil(target / 40);
+        const t = setInterval(() => { n = Math.min(n + step, target); el.textContent = n + (target >= 1000 ? '+' : ''); if (n >= target) clearInterval(t); }, 38);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      geo.init();
+      // Fix: apply saved dark mode BEFORE renderNav to prevent icon flicker
+      const savedTheme = localStorage.getItem('pkc_t') || 'light';
+      document.body.setAttribute('data-theme', savedTheme);
+      state.renderNav(); buildCityHubs();
+      window.addEventListener('scroll', () => { document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 40); });
+      // Fix: re-animate hero stats each time landing is shown via MutationObserver 
+      const landingEl = document.getElementById('view-landing');
+      if (landingEl) {
+        new MutationObserver(muts => {
+          muts.forEach(m => {
+            if (m.target.classList.contains('active')) {
+              // reset counters then animate
+              document.querySelectorAll('[data-target]').forEach(el => el.textContent = '0');
+              setTimeout(animateStats, 150);
+            }
+          });
+        }).observe(landingEl, { attributes: true, attributeFilter: ['class'] });
+      }
+      if (state.user) { router.go(state.user.type === 'ngo' ? 'ngo-dashboard' : 'feed'); ui.toast("Welcome back, " + state.user.name.split(' ')[0] + "! 🇵🇰", 'user'); }
+      else { router.go('landing'); setTimeout(animateStats, 250); }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+
+</html>
